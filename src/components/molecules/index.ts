@@ -2,6 +2,7 @@ export { ActiveFilterList } from "./active-filter-list";
 export { BaseCombobox } from "./base-combobox";
 export { Breadcrumb } from "./breadcrumb";
 export { CategoryLink } from "./category-link";
+export { CollapsibleReview } from "./collapsible-review";
 export { ComparisonCard } from "./comparison-card";
 export { CompatibleItem } from "./compatible-item";
 export { FilterGroup } from "./filter-group";

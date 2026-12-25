@@ -79,7 +79,7 @@ async function Product({ params }: Pick<Props, "params">) {
     );
   }
 
-  const { offers, comparisons, similar } = await getProductExtras(product);
+  const { offers, comparisons, similar, compatiblePrices } = await getProductExtras(product);
   const isKit = product.parts.length > 1;
   const specsTitle = isKit ? "O que vem no kit" : "Ficha técnica";
   // A mesma condição que faz cada seção aparecer.
@@ -116,7 +116,7 @@ async function Product({ params }: Pick<Props, "params">) {
       <ProductReview id={SECTIONS.review} product={product} />
       <ComparisonSection comparisons={comparisons} />
       <ProductSpecs id={SECTIONS.specs} title={specsTitle} parts={product.parts} />
-      <ProductCompatibility id={SECTIONS.compatibility} slug={product.slug} groups={product.compatibility} />
+      <ProductCompatibility id={SECTIONS.compatibility} slug={product.slug} groups={product.compatibility} prices={compatiblePrices} />
       <SimilarSection id={SECTIONS.similar} productType={product.productType} products={similar} />
     </ProductTemplate>
   );

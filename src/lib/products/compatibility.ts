@@ -37,7 +37,6 @@ export function toCompatibilityGroups(product: ApiProduct): CompatibilityGroup[]
           .filter(Boolean)
           .join(" · "),
         required: compatibility.required ? toLink(compatibility.required) : null,
-        notes: compatibility.notes ?? null,
       };
 
       for (const compatible of product.compatibleProducts ?? []) {

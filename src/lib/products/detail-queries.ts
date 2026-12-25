@@ -14,6 +14,8 @@ import { toProductDetail } from "./detail";
 import { toProductOffers } from "./offers";
 
 const SIMILAR_COUNT = 4;
+// O máximo que a API aceita.
+const MAX_PAGE_SIZE = 100;
 
 async function loadProduct(slug: string): Promise<ProductDetail | "not-found"> {
   "use cache";
@@ -46,6 +48,20 @@ async function loadComparisons(id: string): Promise<ComparisonCardData[]> {
   return data.map(toComparisonCard);
 }
 
+/** Melhor preço à vista de cada produto compatível, pelo id. Quem não tem preço fica de fora. */
+async function loadCompatiblePrices(id: string): Promise<Record<string, number>> {
+  "use cache";
+  cacheLife("minutes");
+
+  const { data, response } = await api.POST("/api/v1/products/filter", {
+    params: { query: { page: 1, pageSize: MAX_PAGE_SIZE } },
+    body: { compatibleWithProductId: id, sort: "WithPriceFirst" },
+  });
+  if (!data) throw new Error(`A API respondeu ${response.status}`);
+
+  return Object.fromEntries((data.items ?? []).flatMap((item) => (item.id && item.bestPrice?.cashPrice ? [[item.id, item.bestPrice.cashPrice]] : [])));
+}
+
 async function loadSimilar({ id, productType, level }: Pick<ProductDetail, "id" | "productType" | "level">): Promise<ProductCardData[]> {
   "use cache";
   cacheLife("minutes");
@@ -74,11 +90,12 @@ export const getProduct = (slug: string) => orNull("getProduct", () => loadProdu
 /** O que a página mostra além do produto. Cada parte é null se a API não responder. */
 export async function getProductExtras(product: ProductDetail) {
   const { id, productType, level } = product;
-  const [offers, comparisons, similar] = await Promise.all([
+  const [offers, comparisons, similar, compatiblePrices] = await Promise.all([
     orNull("getOffers", () => loadOffers(id)),
     orNull("getProductComparisons", () => loadComparisons(id)),
     orNull("getSimilar", () => loadSimilar({ id, productType, level })),
+    product.compatibility.length > 0 ? orNull("getCompatiblePrices", () => loadCompatiblePrices(id)) : null,
   ]);
 
-  return { offers, comparisons: comparisons ?? [], similar: similar ?? [] };
+  return { offers, comparisons: comparisons ?? [], similar: similar ?? [], compatiblePrices };
 }

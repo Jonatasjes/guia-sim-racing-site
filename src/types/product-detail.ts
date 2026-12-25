@@ -36,7 +36,6 @@ export type CompatibleUse = {
   details: string;
   /** Peça sem a qual não funciona (ex.: um adaptador). */
   required: PartLink | null;
-  notes: string | null;
 };
 
 /** Produto que funciona com o da página. */

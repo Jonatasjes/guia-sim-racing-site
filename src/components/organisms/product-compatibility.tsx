@@ -6,10 +6,13 @@ import type { CompatibilityGroup, CompatibleItem as CompatibleItemData } from "@
 /** Quantos aparecem antes do "Ver mais". */
 const VISIBLE = 6;
 
-type ProductCompatibilityProps = { id: string; slug: string; groups: CompatibilityGroup[] };
+/** Melhor preço pelo id do produto. Null se a API não respondeu. */
+type Prices = Record<string, number> | null;
+
+type ProductCompatibilityProps = { id: string; slug: string; groups: CompatibilityGroup[]; prices: Prices };
 
 /** O que funciona com o produto, por tipo de peça. */
-export function ProductCompatibility({ id, slug, groups }: ProductCompatibilityProps) {
+export function ProductCompatibility({ id, slug, groups, prices }: ProductCompatibilityProps) {
   if (groups.length === 0) return null;
 
   return (
@@ -20,13 +23,13 @@ export function ProductCompatibility({ id, slug, groups }: ProductCompatibilityP
             <Heading level={3} className="mb-3">
               {label} <span className="font-medium text-muted">({items.length})</span>
             </Heading>
-            <ItemGrid items={items.slice(0, VISIBLE)} />
+            <ItemGrid items={items.slice(0, VISIBLE)} prices={prices} />
             {items.length > VISIBLE && (
               <details className="group mt-3">
                 <summary className="flex min-h-11 w-fit cursor-pointer items-center text-sm font-semibold text-brand-text hover:underline group-open:hidden">
                   Ver mais {items.length - VISIBLE}
                 </summary>
-                <ItemGrid items={items.slice(VISIBLE)} />
+                <ItemGrid items={items.slice(VISIBLE)} prices={prices} />
               </details>
             )}
           </div>
@@ -36,12 +39,12 @@ export function ProductCompatibility({ id, slug, groups }: ProductCompatibilityP
   );
 }
 
-function ItemGrid({ items }: { items: CompatibleItemData[] }) {
+function ItemGrid({ items, prices }: { items: CompatibleItemData[]; prices: Prices }) {
   return (
     <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
       {items.map((item) => (
         <li key={item.id}>
-          <CompatibleItem item={item} />
+          <CompatibleItem item={item} price={prices?.[item.id] ?? null} hasPrices={prices !== null} />
         </li>
       ))}
     </ul>

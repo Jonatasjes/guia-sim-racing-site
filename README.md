@@ -57,9 +57,9 @@ O Google indexa a lista inteira e cada categoria; buscas e combinações de filt
 `/produtos/<slug>`. Cada seção some quando não tem conteúdo, e os atalhos do topo acompanham.
 
 - **Onde comprar:** o melhor preço primeiro, depois os outros atuais, os vistos há mais de 7 dias e os sem estoque. O botão usa o link de afiliado e, sem ele, o link do anúncio.
-- **Review:** o HTML do editor do admin passa por `lib/rich-text.ts`, que só deixa as marcações conhecidas.
+- **Review:** o HTML do editor do admin passa por `lib/rich-text.ts`, que só deixa as marcações conhecidas. O texto abre fechado, com o começo à mostra (um texto curto aparece inteiro), e o vídeo fica sempre visível.
 - **Funciona com:** só produtos, nunca peças soltas. Um kit aparece quando é a base dele que recebe o produto, e não aparece na página de outro kit.
-- **Textos do catálogo que aparecem:** `Notes` do produto, das peças e das compatibilidades, e `LevelNotes`. A fonte da compatibilidade (`Source`) não aparece.
+- **Textos do catálogo que aparecem:** `Notes` do produto e das peças, e `LevelNotes`. `Notes` e `Source` das compatibilidades não aparecem.
 
 ## Página inicial
 
