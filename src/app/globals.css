@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* O tema vem do atributo data-theme no <html> (ver src/lib/theme.ts), não só do sistema. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --background: #fafafa;
+  --surface: #ffffff;
+  --sub: #f4f4f5;
+  --foreground: #18181b;
+  --muted: #6b6b74;
+  --line: #e4e4e7;
+  --strong: #d4d4d8;
+  /* Vermelho do logo para fundos; o dos textos muda por tema, para manter o contraste. */
+  --brand: #e32636;
+  --brand-text: #cf1f2e;
+  --hero-line: #e4e4e7;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #111113;
+  --surface: #18181b;
+  --sub: #202024;
+  --foreground: #fafafa;
+  --muted: #a1a1aa;
+  --line: #303036;
+  --strong: #424249;
+  --brand-text: #ff6b77;
+  --hero-line: #2c2c32;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-sub: var(--sub);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-strong: var(--strong);
+  --color-brand: var(--brand);
+  --color-brand-text: var(--brand-text);
+  /* Bloco de destaque, escuro nos dois temas. */
+  --color-panel: #202125;
+  --color-panel-raised: #303137;
+  --color-panel-line: #45464e;
+  --color-panel-muted: #b8b8c0;
+  /* Fundo das fotos, claro nos dois temas: as fotos têm fundo branco. */
+  --color-photo: #f1f1f3;
+  --color-photo-muted: #62646a;
+  --font-sans: var(--font-geist-sans);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* O cabeçalho é fixo: sem isto, ele cobriria o título da seção. */
+    scroll-padding-top: 88px;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-text);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Linhas inclinadas do banner da marca, bem discretas. A cor vem de --stripe. */
+@utility brand-stripes {
+  background: repeating-linear-gradient(117deg, transparent 0 58px, var(--stripe, var(--hero-line)) 59px 60px, transparent 61px 78px);
+  mask-image: linear-gradient(90deg, transparent, #000);
+}
+
+/* Lista que rola para o lado no celular, sem barra aparente. */
+@utility scroll-row {
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  /* A mesma margem da página, para o primeiro item não encostar na borda. */
+  scroll-padding-inline: 1rem;
+  scrollbar-width: none;
+}

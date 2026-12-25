@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Guia Sim Racing — Site
 
-## Getting Started
+Site público em Next.js (App Router), que lê a API .NET do repositório `GuiaSimRacing`. O admin fica em outro projeto (`guia-sim-racing-front`).
 
-First, run the development server:
+## Rodando localmente
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Suba a API com o perfil `https` (https://localhost:7235).
+2. `npm install`
+3. `npm run dev` → http://localhost:3001 (a 3000 é do admin, para os dois rodarem juntos).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+O padrão já serve para desenvolvimento. Para mudar, copie `.env.example` para `.env.local`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Script | O que faz |
+| --- | --- |
+| `npm run dev` | Servidor de desenvolvimento, confiando no certificado de dev do .NET |
+| `npm run build` | Build de produção |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | Gera os tipos de rota do Next e roda o `tsc` |
+| `npm run api:types` | Regenera `src/lib/api/schema.d.ts` a partir do Swagger (a API precisa estar rodando) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Arquitetura
 
-## Learn More
+- **Dados:** só Server Components chamam a API, com `"use cache"` por alguns minutos. O browser nunca fala com ela. O client (`lib/api/client.ts`) não tem login, então só enxerga o que é aberto ao site.
+- **API fora do ar:** a página abre assim mesmo, com um aviso. O erro não fica em cache.
+- **Tipos:** vêm sempre de `lib/api/schema.d.ts`, nunca escritos à mão.
 
-To learn more about Next.js, take a look at the following resources:
+**Componentes em Atomic Design**, com as mesmas regras do admin. Cada nível só usa os de baixo, e a importação é sempre pelo `index.ts`:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Nível | O que é | Exemplos |
+| --- | --- | --- |
+| `atoms` | Peças básicas | `Button`, `Heading`, `Container`, `Logo` |
+| `molecules` | Alguns átomos juntos, com uma função só | `ProductCard`, `SearchForm`, `BaseCombobox` |
+| `organisms` | Blocos completos da tela | `SiteHeader`, `CompatibilityChecker`, `OfferSection` |
+| `templates` | Estrutura da página, sem dados | `SiteTemplate` |
+| pages (`app/`) | Rotas: buscam os dados e montam os organismos | `app/page.tsx` |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Os endereços do site ficam em `lib/routes.ts`.
 
-## Deploy on Vercel
+## Imagens dos produtos
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Ficam em `public/images`, e este projeto é o único lugar delas: o admin carrega daqui. A API guarda só o nome do arquivo (`/moza-r5.webp`).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Para incluir uma imagem: coloque o arquivo em `public/images`, cadastre o nome no admin e publique o site.
+
+## Página inicial
+
+Cada seção some quando não tem conteúdo. A base escolhida em "Funciona com o que eu tenho?" vai para a URL (`/?base=base-moza-r5`), então dá para compartilhar o resultado.
