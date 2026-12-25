@@ -1,9 +1,9 @@
 import { formatDecimal, formatList } from "@/lib/format";
 import { toImageUrl } from "@/lib/images";
-import { PLATFORM_FAMILY } from "@/lib/labels";
+import { PLATFORM_FAMILY, PLATFORM_FAMILY_LABELS } from "@/lib/labels";
 import type { ApiProductCard, Platform, Price, ProductCardData } from "@/types/product";
 
-const toFamilies = (platforms: Platform[]) => [...new Set(platforms.map((platform) => PLATFORM_FAMILY[platform]))];
+const toFamilies = (platforms: Platform[]) => [...new Set(platforms.map((platform) => PLATFORM_FAMILY_LABELS[PLATFORM_FAMILY[platform]]))];
 
 function specsOf(item: ApiProductCard): string[] {
   const specs: string[] = [];
@@ -38,4 +38,5 @@ export const toProductCard = (item: ApiProductCard): ProductCardData => ({
   specs: specsOf(item),
   imageUrl: item.imageUrl ? toImageUrl(item.imageUrl) : null,
   price: toPrice(item.bestPrice),
+  isDiscontinued: item.status === "Discontinued",
 });

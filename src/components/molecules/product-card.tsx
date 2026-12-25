@@ -1,22 +1,30 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
-import { Heading } from "@/components/atoms";
+import { Heading, Tag } from "@/components/atoms";
 import { formatDaysAgo, formatPrice } from "@/lib/format";
 import { routes } from "@/lib/routes";
 import type { ProductCardData } from "@/types/product";
 
 import { ProductPhoto } from "./product-photo";
 
+type ProductCardProps = {
+  product: ProductCardData;
+  className?: string;
+  /** Para os cards que já aparecem ao abrir a página. */
+  eager?: boolean;
+};
+
 /** Produto com foto, medidas e melhor preço. O card inteiro abre a página do produto. */
-export function ProductCard({ product, className = "" }: { product: ProductCardData; className?: string }) {
+export function ProductCard({ product, className = "", eager }: ProductCardProps) {
   const { price } = product;
 
   return (
     <article
       className={`group relative flex flex-col overflow-hidden rounded-xl border border-line bg-surface text-foreground transition-colors focus-within:border-brand hover:border-brand ${className}`}
     >
-      <ProductPhoto {...product} decorative sizes="(min-width: 1024px) 310px, 50vw" className="h-44 max-sm:h-32" />
+      <ProductPhoto {...product} decorative eager={eager} sizes="(min-width: 1024px) 310px, 50vw" className="h-44 max-sm:h-32" />
+      {product.isDiscontinued && <Tag className="absolute left-2.5 top-2.5">Fora de linha</Tag>}
       <div className="flex flex-1 flex-col p-4 max-sm:p-3">
         <p className="text-xs font-semibold text-muted">{product.brand}</p>
         <Heading level={3} className="mt-0.5 line-clamp-2">

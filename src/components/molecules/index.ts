@@ -1,8 +1,11 @@
+export { ActiveFilterList } from "./active-filter-list";
 export { BaseCombobox } from "./base-combobox";
 export { CategoryLink } from "./category-link";
 export { ComparisonCard } from "./comparison-card";
+export { FilterGroup } from "./filter-group";
 export { LevelLink } from "./level-link";
 export { MobileMenu, type NavItem } from "./mobile-menu";
+export { PriceRangeField } from "./price-range-field";
 export { ProductCard } from "./product-card";
 export { ProductPhoto } from "./product-photo";
 export { ReviewCard, type ReviewCardSize } from "./review-card";

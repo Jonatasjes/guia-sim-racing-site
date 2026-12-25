@@ -42,6 +42,16 @@ Ficam em `public/images`, e este projeto é o único lugar delas: o admin carreg
 
 Para incluir uma imagem: coloque o arquivo em `public/images`, cadastre o nome no admin e publique o site.
 
+## Lista de produtos
+
+`/produtos` guarda busca, filtros e página na URL, com nomes em português: `/produtos?tipo=bases&marca=Moza&plataforma=pc&nivel=iniciante&precomin=1000&precomax=3000&pagina=2`. `?compativel=<slug>` mostra só o que funciona com aquele produto. Os próximos produtos carregam com a rolagem, por `/api/produtos`, que aceita os mesmos parâmetros; o `pagina` da URL existe para o Google e para quem está sem JavaScript.
+
+Os produtos com preço vêm primeiro e, dentro de cada grupo, a ordem é pelo nome. Com `precomin` ou `precomax`, só entram produtos com preço.
+
+Para montar um link, use `productsHref()` (`lib/products/filters.ts`).
+
+O Google indexa a lista inteira e cada categoria; buscas e combinações de filtros ficam de fora.
+
 ## Página inicial
 
 Cada seção some quando não tem conteúdo. A base escolhida em "Funciona com o que eu tenho?" vai para a URL (`/?base=base-moza-r5`), então dá para compartilhar o resultado.

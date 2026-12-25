@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Heading } from "@/components/atoms";
 import { formatCount } from "@/lib/format";
 import { LEVELS } from "@/lib/labels";
-import { productsWith } from "@/lib/routes";
+import { productsHref } from "@/lib/products/filters";
 import type { TargetLevel } from "@/types/product";
 
 /** Atalho para os produtos indicados a um nível de experiência. */
@@ -13,7 +13,7 @@ export function LevelLink({ level, count }: { level: TargetLevel; count: number 
 
   return (
     <Link
-      href={productsWith({ level })}
+      href={productsHref({ levels: [level] })}
       className="flex h-full snap-start flex-col rounded-xl border border-line bg-surface p-4 transition-colors hover:border-brand max-lg:w-60"
     >
       <Heading level={3}>{label}</Heading>

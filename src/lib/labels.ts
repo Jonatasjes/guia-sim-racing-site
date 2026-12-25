@@ -1,4 +1,4 @@
-import type { Platform, ProductType, TargetLevel } from "@/types/product";
+import type { Platform, PlatformFamily, ProductType, TargetLevel } from "@/types/product";
 
 // Rótulos em português dos enums da API.
 
@@ -13,22 +13,35 @@ export const CATEGORY_LABELS: Record<ProductType, string> = {
   Accessory: "Acessórios",
 };
 
+/** Como cada categoria aparece na URL (ex.: `/produtos?tipo=freios-de-mao`). */
+export const CATEGORY_SLUGS: Record<ProductType, string> = {
+  WheelBase: "bases",
+  SteeringWheel: "volantes",
+  Pedal: "pedais",
+  Shifter: "cambios",
+  Handbrake: "freios-de-mao",
+  Kit: "kits",
+  Accessory: "acessorios",
+};
+
 export const CATEGORY_ORDER = Object.keys(CATEGORY_LABELS) as ProductType[];
 
 /** O visitante só precisa saber se é PC, PlayStation ou Xbox; as gerações ficam na página do produto. */
-export const PLATFORM_FAMILY: Record<Platform, string> = {
-  Pc: "PC",
-  Ps3: "PlayStation",
-  Ps4: "PlayStation",
-  Ps5: "PlayStation",
-  XboxOne: "Xbox",
-  XboxSeries: "Xbox",
+export const PLATFORM_FAMILY: Record<Platform, PlatformFamily> = {
+  Pc: "pc",
+  Ps3: "playstation",
+  Ps4: "playstation",
+  Ps5: "playstation",
+  XboxOne: "xbox",
+  XboxSeries: "xbox",
 };
 
-export const LEVELS: Record<TargetLevel, { label: string; description: string }> = {
-  Beginner: { label: "Iniciante", description: "Para o primeiro contato com o sim racing." },
-  EntryIntermediate: { label: "Intermediário de entrada", description: "Para quem já corre e quer dar o próximo passo." },
-  Intermediate: { label: "Intermediário", description: "Para quem treina com frequência e busca consistência." },
-  Advanced: { label: "Avançado", description: "Para quem quer mais precisão e ajustes finos." },
-  Professional: { label: "Profissional", description: "Para quem não abre mão do máximo de desempenho." },
+export const PLATFORM_FAMILY_LABELS: Record<PlatformFamily, string> = { pc: "PC", playstation: "PlayStation", xbox: "Xbox" };
+
+export const LEVELS: Record<TargetLevel, { slug: string; label: string; description: string }> = {
+  Beginner: { slug: "iniciante", label: "Iniciante", description: "Para o primeiro contato com o sim racing." },
+  EntryIntermediate: { slug: "intermediario-de-entrada", label: "Intermediário de entrada", description: "Para quem já corre e quer dar o próximo passo." },
+  Intermediate: { slug: "intermediario", label: "Intermediário", description: "Para quem treina com frequência e busca consistência." },
+  Advanced: { slug: "avancado", label: "Avançado", description: "Para quem quer mais precisão e ajustes finos." },
+  Professional: { slug: "profissional", label: "Profissional", description: "Para quem não abre mão do máximo de desempenho." },
 };

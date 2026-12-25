@@ -14,11 +14,12 @@ export const routes = {
 export const params = {
   search: "busca",
   type: "tipo",
+  brand: "marca",
+  platform: "plataforma",
   level: "nivel",
+  minPrice: "precomin",
+  maxPrice: "precomax",
   compatibleWith: "compativel",
+  page: "pagina",
   base: "base",
 };
-
-/** Listagem de produtos já filtrada (ex.: `/produtos?tipo=WheelBase`). */
-export const productsWith = (filter: Partial<Record<"type" | "level" | "compatibleWith", string>>) =>
-  `${routes.products}?${new URLSearchParams(Object.entries(filter).map(([key, value]) => [params[key as keyof typeof filter], value]))}`;

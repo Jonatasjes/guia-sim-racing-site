@@ -1,6 +1,7 @@
 const TIME_ZONE = "America/Sao_Paulo";
 
 const currency = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+const wholeCurrency = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 const decimal = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
 const date = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short", year: "numeric", timeZone: TIME_ZONE });
 const list = new Intl.ListFormat("pt-BR", { type: "conjunction" });
@@ -8,6 +9,8 @@ const list = new Intl.ListFormat("pt-BR", { type: "conjunction" });
 const isoDay = new Intl.DateTimeFormat("sv-SE", { dateStyle: "short", timeZone: TIME_ZONE });
 
 export const formatPrice = (value: number) => currency.format(value);
+/** Preço sem os centavos, para faixas (ex.: "R$ 3.000"). */
+export const formatWholePrice = (value: number) => wholeCurrency.format(value);
 export const formatDecimal = (value: number) => decimal.format(value);
 export const formatDate = (iso: string) => date.format(new Date(iso)).replaceAll(" de ", " ").replace(".", "");
 export const formatList = (items: string[]) => list.format(items);

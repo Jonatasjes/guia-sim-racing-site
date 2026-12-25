@@ -11,10 +11,12 @@ type ProductPhotoProps = ProductPhotoData & {
   className?: string;
   /** Esconde a foto dos leitores de tela quando o nome já está escrito ao lado. */
   decorative?: boolean;
+  /** Carrega sem esperar a rolagem, para as fotos que já aparecem ao abrir a página. */
+  eager?: boolean;
 };
 
 /** Foto inteira do produto sobre fundo claro, ou o ícone da categoria quando não há foto. */
-export function ProductPhoto({ name, imageUrl, productType, sizes, className = "", decorative = false }: ProductPhotoProps) {
+export function ProductPhoto({ name, imageUrl, productType, sizes, className = "", decorative = false, eager = false }: ProductPhotoProps) {
   return (
     <div className={`relative grid place-items-center overflow-hidden bg-photo text-photo-muted ${className}`}>
       {imageUrl ? (
@@ -23,6 +25,7 @@ export function ProductPhoto({ name, imageUrl, productType, sizes, className = "
           alt={decorative ? "" : name}
           fill
           sizes={sizes}
+          loading={eager ? "eager" : "lazy"}
           unoptimized={isExternal(imageUrl)}
           // Multiplicar funde o fundo branco da foto com o fundo do card.
           className="object-contain p-[7%] mix-blend-multiply"

@@ -31,6 +31,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="pt-BR"
       data-theme="light"
+      // A rolagem suave vale para âncoras; ao trocar de página, o Next sobe direto ao topo.
+      data-scroll-behavior="smooth"
       // O script abaixo troca o data-theme antes da hidratação.
       suppressHydrationWarning
       className={`${geistSans.variable} h-full antialiased`}

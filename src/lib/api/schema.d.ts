@@ -2648,6 +2648,8 @@ export interface components {
             [key: string]: unknown;
         };
         /** @enum {string} */
+        ProductSort: "Name" | "WithPriceFirst";
+        /** @enum {string} */
         ProductType: "WheelBase" | "SteeringWheel" | "Pedal" | "Shifter" | "Handbrake" | "Accessory" | "Kit";
         RequestAddImagesJson: {
             imageUrls?: string[] | null;
@@ -2684,10 +2686,15 @@ export interface components {
             minLoadCellCapacityKg?: number | null;
             /** Format: double */
             maxLoadCellCapacityKg?: number | null;
+            /** Format: double */
+            minPrice?: number | null;
+            /** Format: double */
+            maxPrice?: number | null;
             hasImages?: boolean | null;
             hasReview?: boolean | null;
             hasTargetLevel?: boolean | null;
             isActive?: boolean | null;
+            sort?: components["schemas"]["ProductSort"];
         };
         RequestImportListingJson: {
             /** Format: int32 */

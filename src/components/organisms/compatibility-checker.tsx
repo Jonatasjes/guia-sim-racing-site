@@ -5,7 +5,8 @@ import { ButtonLink, Eyebrow, Heading, Skeleton } from "@/components/atoms";
 import { ProductCard, ProductPhoto } from "@/components/molecules";
 import { getBases, getCompatible } from "@/lib/home/queries";
 import { formatCount } from "@/lib/format";
-import { params, productsWith } from "@/lib/routes";
+import { productsHref } from "@/lib/products/filters";
+import { params } from "@/lib/routes";
 import type { BaseOption } from "@/types/home";
 
 import { BaseSelector } from "./base-selector";
@@ -74,7 +75,7 @@ async function CompatibilityResults({ base }: { base: BaseOption }) {
           </span>
           {formatCount(compatible.totalCount, "produto compatível", "produtos compatíveis")}
         </p>
-        <ButtonLink href={productsWith({ compatibleWith: base.slug })} className="max-sm:w-full">
+        <ButtonLink href={productsHref({ compatibleWith: base.slug })} className="max-sm:w-full">
           Ver todos os compatíveis
         </ButtonLink>
       </div>
