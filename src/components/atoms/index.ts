@@ -10,4 +10,5 @@ export { IconButton } from "./icon-button";
 export { Logo } from "./logo";
 export { NumberField } from "./number-field";
 export { Skeleton } from "./skeleton";
-export { Tag } from "./tag";
+export { StoreLink } from "./store-link";
+export { Tag, type TagTone } from "./tag";

@@ -1,7 +1,8 @@
 import { formatDecimal, formatList } from "@/lib/format";
 import { toImageUrl } from "@/lib/images";
 import { PLATFORM_FAMILY, PLATFORM_FAMILY_LABELS } from "@/lib/labels";
-import type { ApiProductCard, Platform, Price, ProductCardData } from "@/types/product";
+import type { ProductPhotoData } from "@/types/home";
+import type { ApiBestPrice, ApiProductCard, ApiProductSummary, Platform, Price, ProductCardData } from "@/types/product";
 
 const toFamilies = (platforms: Platform[]) => [...new Set(platforms.map((platform) => PLATFORM_FAMILY_LABELS[PLATFORM_FAMILY[platform]]))];
 
@@ -15,18 +16,22 @@ function specsOf(item: ApiProductCard): string[] {
   return specs;
 }
 
-function toPrice(price: ApiProductCard["bestPrice"]): Price | null {
-  if (!price?.cashPrice) return null;
-
-  const { installmentPrice: total, installmentCount: count } = price;
-
-  return {
-    cash: price.cashPrice,
-    installments: total && count && count > 1 ? { count, value: total / count } : null,
-    sellerName: price.sellerName ?? "",
-    seenAt: price.collectedAt ?? "",
-  };
+/** Quantidade e valor da parcela. Null se a loja não parcela ou não foi informado. */
+export function toInstallments({ installmentPrice: total, installmentCount: count }: Pick<ApiBestPrice, "installmentPrice" | "installmentCount">) {
+  return total && count && count > 1 ? { count, value: total / count } : null;
 }
+
+const toPrice = (price: ApiProductCard["bestPrice"]): Price | null =>
+  price?.cashPrice
+    ? { cash: price.cashPrice, installments: toInstallments(price), sellerName: price.sellerName ?? "", seenAt: price.collectedAt ?? "" }
+    : null;
+
+/** Só o necessário para mostrar a foto do produto. */
+export const toProductPhoto = (item: ApiProductSummary): ProductPhotoData => ({
+  name: item.name ?? "",
+  imageUrl: item.imageUrl ? toImageUrl(item.imageUrl) : null,
+  productType: item.productType ?? "Kit",
+});
 
 /** Produto da API no formato dos cards. */
 export const toProductCard = (item: ApiProductCard): ProductCardData => ({

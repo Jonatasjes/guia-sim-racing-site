@@ -52,6 +52,15 @@ Para montar um link, use `productsHref()` (`lib/products/filters.ts`).
 
 O Google indexa a lista inteira e cada categoria; buscas e combinações de filtros ficam de fora.
 
+## Página do produto
+
+`/produtos/<slug>`. Cada seção some quando não tem conteúdo, e os atalhos do topo acompanham.
+
+- **Onde comprar:** o melhor preço primeiro, depois os outros atuais, os vistos há mais de 7 dias e os sem estoque. O botão usa o link de afiliado e, sem ele, o link do anúncio.
+- **Review:** o HTML do editor do admin passa por `lib/rich-text.ts`, que só deixa as marcações conhecidas.
+- **Funciona com:** só produtos, nunca peças soltas. Um kit aparece quando é a base dele que recebe o produto, e não aparece na página de outro kit.
+- **Textos do catálogo que aparecem:** `Notes` do produto, das peças e das compatibilidades, e `LevelNotes`. A fonte da compatibilidade (`Source`) não aparece.
+
 ## Página inicial
 
 Cada seção some quando não tem conteúdo. A base escolhida em "Funciona com o que eu tenho?" vai para a URL (`/?base=base-moza-r5`), então dá para compartilhar o resultado.

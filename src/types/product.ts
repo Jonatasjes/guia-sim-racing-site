@@ -9,6 +9,7 @@ export type TargetLevel = Schemas["TargetLevel"];
 export type PlatformFamily = "pc" | "playstation" | "xbox";
 export type ApiProductFilter = Schemas["RequestFilterProductJson"];
 export type ApiProductSummary = Schemas["ResponseProductSummaryJson"];
+export type ApiBestPrice = Schemas["ResponseBestPriceJson"];
 export type ApiProductCard = Schemas["ResponseProductCardJson"];
 
 /** Melhor preço atual do produto. */

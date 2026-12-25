@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 import { Heading, Tag } from "@/components/atoms";
-import { formatDaysAgo, formatPrice } from "@/lib/format";
+import { formatDaysAgo, formatInstallments, formatPrice } from "@/lib/format";
 import { routes } from "@/lib/routes";
 import type { ProductCardData } from "@/types/product";
 
@@ -40,7 +40,7 @@ export function ProductCard({ product, className = "", eager }: ProductCardProps
               <p className="text-2xl font-bold tracking-[-0.03em] max-sm:text-lg">{formatPrice(price.cash)}</p>
               <p className="text-xs text-muted">
                 à vista
-                {price.installments && ` · ou ${price.installments.count}x de ${formatPrice(price.installments.value)}`}
+                {price.installments && ` · ou ${formatInstallments(price.installments)}`}
               </p>
               <p className="mt-3 border-t border-line pt-2.5 text-xs text-muted">
                 {price.sellerName} · preço visto {formatDaysAgo(price.seenAt)}

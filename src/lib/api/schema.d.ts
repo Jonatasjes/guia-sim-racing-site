@@ -2885,6 +2885,23 @@ export interface components {
             notes?: string | null;
             sourceReference?: string | null;
         };
+        ResponseCompatibleProductJson: {
+            /** Format: uuid */
+            id?: string;
+            sku?: string | null;
+            name?: string | null;
+            slug?: string | null;
+            brand?: string | null;
+            model?: string | null;
+            series?: string | null;
+            status?: components["schemas"]["CatalogStatus"];
+            isActive?: boolean;
+            productType?: components["schemas"]["ProductType"];
+            platforms?: components["schemas"]["Platform"][] | null;
+            targetLevel?: components["schemas"]["TargetLevel"];
+            imageUrl?: string | null;
+            componentIds?: string[] | null;
+        };
         ResponseComponentDetailJson: {
             /** Format: uuid */
             id?: string;
@@ -3162,6 +3179,7 @@ export interface components {
             reviewContent?: string | null;
             youtubeUrl?: string | null;
             components?: components["schemas"]["ResponseProductComponentJson"][] | null;
+            compatibleProducts?: components["schemas"]["ResponseCompatibleProductJson"][] | null;
         };
         ResponseProductPricesJson: {
             product?: components["schemas"]["ResponseProductSummaryJson"];

@@ -4,11 +4,11 @@ import { cacheLife } from "next/cache";
 
 import { api } from "@/lib/api/client";
 import { orNull } from "@/lib/api/or-null";
-import { toImageUrl } from "@/lib/images";
+import { toComparisonCard } from "@/lib/comparisons/card";
 import { CATEGORY_ORDER } from "@/lib/labels";
-import { toProductCard } from "@/lib/products/card";
-import type { ApiComparisonSummary, ApiHome, ApiProductReview, BaseOption, CompatibleProducts, HomeData, ProductPhotoData } from "@/types/home";
-import type { ApiProductSummary, ProductType } from "@/types/product";
+import { toProductCard, toProductPhoto } from "@/lib/products/card";
+import type { ApiHome, ApiProductReview, BaseOption, CompatibleProducts, HomeData } from "@/types/home";
+import type { ProductType } from "@/types/product";
 
 const PAGE_SIZE = 100;
 // Teto de segurança para não percorrer a listagem sem fim.
@@ -17,21 +17,8 @@ const MAX_PAGES = 5;
 /** Quantos volantes e quantos pedais aparecem no teste de compatibilidade. */
 const COMPATIBLE_PER_TYPE = 2;
 
-const toPhoto = (item: ApiProductSummary): ProductPhotoData => ({
-  name: item.name ?? "",
-  imageUrl: item.imageUrl ? toImageUrl(item.imageUrl) : null,
-  productType: item.productType ?? "Kit",
-});
-
-const toComparison = (item: ApiComparisonSummary) => ({
-  slug: item.slug ?? "",
-  title: item.title ?? "",
-  summary: item.summary ?? null,
-  products: (item.products ?? []).map(toPhoto),
-});
-
 const toReview = (item: ApiProductReview) => ({
-  ...toPhoto(item),
+  ...toProductPhoto(item),
   slug: item.slug ?? "",
   publishedAt: item.publishedAt ?? "",
   hasText: item.hasText ?? false,
@@ -45,7 +32,7 @@ function toHome(data: ApiHome): HomeData {
       .sort((a, b) => CATEGORY_ORDER.indexOf(a.type) - CATEGORY_ORDER.indexOf(b.type)),
     levels: (data.targetLevels ?? []).flatMap((item) => (item.targetLevel ? [{ level: item.targetLevel, count: item.count ?? 0 }] : [])),
     offers: (data.offers ?? []).map(toProductCard),
-    comparisons: (data.comparisons ?? []).map(toComparison),
+    comparisons: (data.comparisons ?? []).map(toComparisonCard),
     reviews: (data.reviews ?? []).map(toReview),
   };
 }
@@ -74,7 +61,7 @@ async function loadBases(): Promise<BaseOption[]> {
     });
     if (!data) throw new Error(`A API respondeu ${response.status}`);
 
-    options.push(...(data.items ?? []).map((item) => ({ ...toPhoto(item), id: item.id ?? "", slug: item.slug ?? "" })));
+    options.push(...(data.items ?? []).map((item) => ({ ...toProductPhoto(item), id: item.id ?? "", slug: item.slug ?? "" })));
     if (page * PAGE_SIZE >= (data.totalCount ?? 0)) break;
   }
 

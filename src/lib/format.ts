@@ -12,6 +12,8 @@ export const formatPrice = (value: number) => currency.format(value);
 /** Preço sem os centavos, para faixas (ex.: "R$ 3.000"). */
 export const formatWholePrice = (value: number) => wholeCurrency.format(value);
 export const formatDecimal = (value: number) => decimal.format(value);
+/** Ex.: "10x de R$ 179,09". */
+export const formatInstallments = ({ count, value }: { count: number; value: number }) => `${count}x de ${formatPrice(value)}`;
 export const formatDate = (iso: string) => date.format(new Date(iso)).replaceAll(" de ", " ").replace(".", "");
 export const formatList = (items: string[]) => list.format(items);
 export const formatCount = (count: number, singular: string, plural: string) => `${count} ${count === 1 ? singular : plural}`;
