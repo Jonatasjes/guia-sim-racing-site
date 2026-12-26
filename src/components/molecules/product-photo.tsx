@@ -18,7 +18,7 @@ type ProductPhotoProps = ProductPhotoData & {
 /** Foto inteira do produto sobre fundo claro, ou o ícone da categoria quando não há foto. */
 export function ProductPhoto({ name, imageUrl, productType, sizes, className = "", decorative = false, eager = false }: ProductPhotoProps) {
   return (
-    <div className={`relative grid place-items-center overflow-hidden bg-photo text-photo-muted ${className}`}>
+    <div className={`@container-size relative grid place-items-center overflow-hidden bg-photo text-photo-muted ${className}`}>
       {imageUrl ? (
         <Image
           src={imageUrl}
@@ -27,8 +27,9 @@ export function ProductPhoto({ name, imageUrl, productType, sizes, className = "
           sizes={sizes}
           loading={eager ? "eager" : "lazy"}
           unoptimized={isExternal(imageUrl)}
+          // Margem pelo menor lado: em % ela segue a largura e encolhe a foto nos cards largos.
           // Multiplicar funde o fundo branco da foto com o fundo do card.
-          className="object-contain p-[7%] mix-blend-multiply"
+          className="object-contain p-[7cqmin] mix-blend-multiply"
         />
       ) : (
         <div className="grid justify-items-center gap-1.5 text-xs">

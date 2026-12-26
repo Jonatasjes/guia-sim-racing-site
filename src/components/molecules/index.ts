@@ -1,4 +1,5 @@
 export { ActiveFilterList } from "./active-filter-list";
+export { BaseCard } from "./base-card";
 export { BaseCombobox } from "./base-combobox";
 export { Breadcrumb } from "./breadcrumb";
 export { CategoryLink } from "./category-link";

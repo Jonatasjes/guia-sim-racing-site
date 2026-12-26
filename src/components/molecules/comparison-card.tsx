@@ -26,7 +26,7 @@ export function ComparisonCard({ comparison, wide = false, titleLevel = 3 }: Com
     <article
       className={`relative flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface transition-colors focus-within:border-brand hover:border-brand ${wide ? "md:flex-row md:items-center" : ""}`}
     >
-      <div className={`relative flex shrink-0 bg-photo ${wide ? "h-40 md:h-48 md:w-1/2" : "h-32"}`}>
+      <div className={`relative flex shrink-0 bg-photo ${wide ? "h-40 md:h-48 md:w-1/2" : "h-44 max-sm:h-32"}`}>
         {products.map((product, index) => (
           <Fragment key={product.name}>
             {index > 0 && <span aria-hidden className="my-auto h-3/5 w-px rotate-12 bg-brand" />}

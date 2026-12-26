@@ -8,8 +8,7 @@ export const routes = {
   reviews: "/reviews",
   /** O endereço do review é o do produto. */
   review: (slug: string) => `/reviews/${slug}`,
-  /** O teste de compatibilidade fica na página inicial. */
-  compatibility: "/#compatibilidade",
+  compatibility: "/compatibilidade",
 };
 
 /** Parâmetros da URL. */
@@ -25,3 +24,6 @@ export const params = {
   page: "pagina",
   base: "base",
 };
+
+/** Teste de compatibilidade já com a base ou o kit escolhido. */
+export const compatibilityHref = (slug: string) => `${routes.compatibility}?${new URLSearchParams({ [params.base]: slug })}`;

@@ -1,15 +1,14 @@
-import { Cable, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { Suspense } from "react";
 
-import { ButtonLink, Eyebrow, Heading, Skeleton } from "@/components/atoms";
-import { ProductCard, ProductPhoto } from "@/components/molecules";
+import { ButtonLink, Skeleton } from "@/components/atoms";
+import { ProductCard } from "@/components/molecules";
 import { getBases, getCompatible } from "@/lib/home/queries";
 import { formatCount } from "@/lib/format";
-import { productsHref } from "@/lib/products/filters";
-import { params } from "@/lib/routes";
+import { compatibilityHref, params, routes } from "@/lib/routes";
 import type { BaseOption } from "@/types/home";
 
-import { BaseSelector } from "./base-selector";
+import { CompatibilityPanel } from "./compatibility-panel";
 
 const CARD_COUNT = 4;
 
@@ -21,35 +20,22 @@ export async function CompatibilityChecker({ searchParams }: Pick<PageProps<"/">
   const selected = bases.find((base) => base.slug === query[params.base]) ?? null;
 
   return (
-    <section
+    <CompatibilityPanel
       id="compatibilidade"
-      aria-labelledby="compatibilidade-titulo"
-      className="relative isolate min-w-0 rounded-2xl border border-panel-line bg-panel p-8 text-white max-sm:p-5"
+      eyebrow="Compatibilidade"
+      title="Funciona com o que eu tenho?"
+      description="Escolha sua base ou kit para ver volantes e pedais que funcionam com ela."
+      bases={bases}
+      selected={selected}
+      path={routes.home}
     >
-      <div aria-hidden className="brand-stripes absolute inset-0 -z-10 rounded-2xl [--stripe:#ffffff12]" />
-      <div className="flex items-center gap-10">
-        <div className="min-w-0 flex-1">
-          <Eyebrow className="text-[#d4d4d8]">
-            <Cable aria-hidden className="size-4 text-[#ff6b77]" />
-            Compatibilidade
-          </Eyebrow>
-          <Heading level={2} id="compatibilidade-titulo" className="mt-2">
-            Funciona com o que eu tenho?
-          </Heading>
-          <p className="mb-4 mt-1.5 text-panel-muted">Escolha sua base ou kit para ver volantes e pedais que funcionam com ela.</p>
-          <BaseSelector options={bases} selected={selected} />
-        </div>
-        {selected && (
-          <ProductPhoto {...selected} sizes="224px" className="h-44 w-56 shrink-0 rounded-xl max-md:hidden" />
-        )}
-      </div>
       {selected && (
         // A chave muda com a base: o esqueleto aparece enquanto o novo resultado carrega.
         <Suspense key={selected.id} fallback={<ResultsSkeleton />}>
           <CompatibilityResults base={selected} />
         </Suspense>
       )}
-    </section>
+    </CompatibilityPanel>
   );
 }
 
@@ -75,7 +61,7 @@ async function CompatibilityResults({ base }: { base: BaseOption }) {
           </span>
           {formatCount(compatible.totalCount, "produto compatível", "produtos compatíveis")}
         </p>
-        <ButtonLink href={productsHref({ compatibleWith: base.slug })} className="max-sm:w-full">
+        <ButtonLink href={compatibilityHref(base.slug)} className="max-sm:w-full">
           Ver todos os compatíveis
         </ButtonLink>
       </div>

@@ -90,6 +90,9 @@ export const getProduct = (slug: string) => orNull("getProduct", () => loadProdu
 /** Anúncios do produto. Null se a API não responder. */
 export const getOffers = (id: string) => orNull("getOffers", () => loadOffers(id));
 
+/** Melhor preço dos produtos compatíveis, pelo id. Null se a API não responder. */
+export const getCompatiblePrices = (id: string) => orNull("getCompatiblePrices", () => loadCompatiblePrices(id));
+
 /** O que a página mostra além do produto. Cada parte é null se a API não responder. */
 export async function getProductExtras(product: ProductDetail) {
   const { id, productType, level } = product;
@@ -97,7 +100,7 @@ export async function getProductExtras(product: ProductDetail) {
     getOffers(id),
     orNull("getProductComparisons", () => loadComparisons(id)),
     orNull("getSimilar", () => loadSimilar({ id, productType, level })),
-    product.compatibility.length > 0 ? orNull("getCompatiblePrices", () => loadCompatiblePrices(id)) : null,
+    product.compatibility.length > 0 ? getCompatiblePrices(id) : null,
   ]);
 
   return { offers, comparisons: comparisons ?? [], similar: similar ?? [], compatiblePrices };

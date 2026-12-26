@@ -9,27 +9,37 @@ const VISIBLE = 6;
 /** Melhor preço pelo id do produto. Null se a API não respondeu. */
 type Prices = Record<string, number> | null;
 
-type ProductCompatibilityProps = { id: string; slug: string; groups: CompatibilityGroup[]; prices: Prices };
+type ProductCompatibilityProps = {
+  id: string;
+  title?: string;
+  slug: string;
+  groups: CompatibilityGroup[];
+  prices: Prices;
+  /** Mostra tudo, sem o "Ver mais". */
+  showAll?: boolean;
+};
 
 /** O que funciona com o produto, por tipo de peça. */
-export function ProductCompatibility({ id, slug, groups, prices }: ProductCompatibilityProps) {
+export function ProductCompatibility({ id, title = "Funciona com", slug, groups, prices, showAll = false }: ProductCompatibilityProps) {
   if (groups.length === 0) return null;
 
+  const visible = showAll ? Infinity : VISIBLE;
+
   return (
-    <Section id={id} title="Funciona com" action={<ArrowLink href={productsHref({ compatibleWith: slug })}>Ver na lista</ArrowLink>}>
+    <Section id={id} title={title} action={<ArrowLink href={productsHref({ compatibleWith: slug })}>Ver na lista</ArrowLink>}>
       <div className="grid gap-7">
         {groups.map(({ label, items }) => (
           <div key={label}>
             <Heading level={3} className="mb-3">
               {label} <span className="font-medium text-muted">({items.length})</span>
             </Heading>
-            <ItemGrid items={items.slice(0, VISIBLE)} prices={prices} />
-            {items.length > VISIBLE && (
+            <ItemGrid items={items.slice(0, visible)} prices={prices} />
+            {items.length > visible && (
               <details className="group mt-3">
                 <summary className="flex min-h-11 w-fit cursor-pointer items-center text-sm font-semibold text-brand-text hover:underline group-open:hidden">
-                  Ver mais {items.length - VISIBLE}
+                  Ver mais {items.length - visible}
                 </summary>
-                <ItemGrid items={items.slice(VISIBLE)} prices={prices} />
+                <ItemGrid items={items.slice(visible)} prices={prices} />
               </details>
             )}
           </div>

@@ -12,7 +12,7 @@ import { ProductPhoto } from "./product-photo";
 export type ReviewCardSize = "default" | "featured" | "wide";
 
 const BOX = { default: "", featured: "", wide: "md:flex-row md:items-center" };
-const PHOTO = { default: "h-32 flex-auto", featured: "h-48 flex-auto lg:min-h-72", wide: "h-48 md:h-56 md:w-1/2" };
+const PHOTO = { default: "h-44 flex-auto max-sm:h-40", featured: "h-48 flex-auto lg:min-h-72", wide: "h-48 md:h-56 md:w-1/2" };
 const SIZES = {
   default: "(min-width: 1024px) 420px, 100vw",
   featured: "(min-width: 1024px) 860px, 100vw",
