@@ -28,15 +28,17 @@ export const measure = (value: number | null | undefined, unit: string) => (valu
 export const labelList = <T extends string>(values: T[] | null | undefined, labels: Record<T, string>) =>
   values?.length ? formatList(values.map((value) => labels[value])) : null;
 
+type SpecRow = [label: string, value: string | null | undefined];
+
 /** Fica só com o que foi informado: uma ficha cheia de "não informado" atrapalha mais do que ajuda. */
-export const toSpecs = (items: [label: string, value: string | null | undefined][]): Spec[] =>
+export const toSpecs = (items: SpecRow[]): Spec[] =>
   items.flatMap(([name, value]) => (value ? [{ label: name, value }] : []));
 
 export const partName = (part: Pick<ApiComponentReference, "brand" | "model">) => [part.brand, part.model].filter(Boolean).join(" ");
 
-/** Ficha técnica de uma peça. */
-export function partSpecs({ wheelBase: w, steeringWheel: s, pedal: p, shifter: sh, handbrake: h, accessory: a, ...part }: ApiProductComponent): Spec[] {
-  return toSpecs([
+/** Ficha técnica de uma peça, com o que não foi informado. Peças do mesmo tipo têm sempre as mesmas linhas. */
+export function partSpecRows({ wheelBase: w, steeringWheel: s, pedal: p, shifter: sh, handbrake: h, accessory: a, ...part }: ApiProductComponent): SpecRow[] {
+  return [
     ...(w
       ? ([
           ["Acionamento", label(w.driveType, DRIVE_TYPE_LABELS)],
@@ -49,7 +51,7 @@ export function partSpecs({ wheelBase: w, steeringWheel: s, pedal: p, shifter: s
           ["Refrigeração", label(w.cooling, COOLING_LABELS)],
           ["Fixação", labelList(w.mountTypes, MOUNT_TYPE_LABELS)],
           ["Tela", yesNo(w.hasDisplay)],
-        ] as [string, string | null][])
+        ] as SpecRow[])
       : []),
     ...(s
       ? ([
@@ -67,7 +69,7 @@ export function partSpecs({ wheelBase: w, steeringWheel: s, pedal: p, shifter: s
           ["Tela", yesNo(s.hasDisplay)],
           ["Luzes de RPM", yesNo(s.hasRevLights)],
           ["Engate rápido", s.quickReleaseStandard],
-        ] as [string, string | null][])
+        ] as SpecRow[])
       : []),
     ...(p
       ? ([
@@ -82,7 +84,7 @@ export function partSpecs({ wheelBase: w, steeringWheel: s, pedal: p, shifter: s
           ["Vibração", yesNo(p.hasVibration)],
           ["Pode ser invertido", yesNo(p.invertible)],
           ["Placa base", yesNo(p.hasBasePlate)],
-        ] as [string, string | null][])
+        ] as SpecRow[])
       : []),
     ...(sh
       ? ([
@@ -91,7 +93,7 @@ export function partSpecs({ wheelBase: w, steeringWheel: s, pedal: p, shifter: s
           ["Sensor", label(sh.sensorType, SHIFTER_SENSOR_LABELS)],
           ["Mecanismo", label(sh.mechanism, MECHANISM_LABELS)],
           ["Mesma unidade que", sh.combinedWith && partName(sh.combinedWith)],
-        ] as [string, string | null][])
+        ] as SpecRow[])
       : []),
     ...(h
       ? ([
@@ -100,10 +102,13 @@ export function partSpecs({ wheelBase: w, steeringWheel: s, pedal: p, shifter: s
           ["Força máxima", measure(h.maxForceKg, "kg")],
           ["Tensão ajustável", yesNo(h.adjustableTension)],
           ["Mesma unidade que", h.combinedWith && partName(h.combinedWith)],
-        ] as [string, string | null][])
+        ] as SpecRow[])
       : []),
     ["Tipo de acessório", label(a?.accessoryType, ACCESSORY_TYPE_LABELS)],
     ["Conexão", labelList(part.connections, CONNECTION_TYPE_LABELS)],
     ["Peso", measure(part.weightKg, "kg")],
-  ]);
+  ];
 }
+
+/** Ficha técnica de uma peça, só com o que foi informado. */
+export const partSpecs = (part: ApiProductComponent): Spec[] => toSpecs(partSpecRows(part));

@@ -13,10 +13,12 @@ type ComparisonCardProps = {
   comparison: ComparisonCardData;
   /** Fotos ao lado do texto, para quando o card ocupa a linha toda. */
   wide?: boolean;
+  /** 2 quando não há um título de seção acima dos cards. */
+  titleLevel?: 2 | 3;
 };
 
 /** Comparação com as fotos dos produtos lado a lado. */
-export function ComparisonCard({ comparison, wide = false }: ComparisonCardProps) {
+export function ComparisonCard({ comparison, wide = false, titleLevel = 3 }: ComparisonCardProps) {
   const products = comparison.products.slice(0, MAX_PHOTOS);
   const hidden = comparison.products.length - products.length;
 
@@ -36,7 +38,7 @@ export function ComparisonCard({ comparison, wide = false }: ComparisonCardProps
         )}
       </div>
       <div className={wide ? "p-4 md:p-8" : "p-4 max-sm:p-3"}>
-        <Heading level={3} className="line-clamp-2">
+        <Heading level={titleLevel} className="line-clamp-2 !text-lg max-sm:!text-base">
           <Link href={routes.comparison(comparison.slug)} className="outline-none after:absolute after:inset-0">
             {comparison.title}
           </Link>

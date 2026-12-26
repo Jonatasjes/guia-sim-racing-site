@@ -87,11 +87,14 @@ async function loadSimilar({ id, productType, level }: Pick<ProductDetail, "id" 
 /** Produto pelo endereço dele. Null se a API não responder. */
 export const getProduct = (slug: string) => orNull("getProduct", () => loadProduct(slug));
 
+/** Anúncios do produto. Null se a API não responder. */
+export const getOffers = (id: string) => orNull("getOffers", () => loadOffers(id));
+
 /** O que a página mostra além do produto. Cada parte é null se a API não responder. */
 export async function getProductExtras(product: ProductDetail) {
   const { id, productType, level } = product;
   const [offers, comparisons, similar, compatiblePrices] = await Promise.all([
-    orNull("getOffers", () => loadOffers(id)),
+    getOffers(id),
     orNull("getProductComparisons", () => loadComparisons(id)),
     orNull("getSimilar", () => loadSimilar({ id, productType, level })),
     product.compatibility.length > 0 ? orNull("getCompatiblePrices", () => loadCompatiblePrices(id)) : null,

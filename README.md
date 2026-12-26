@@ -61,6 +61,10 @@ O Google indexa a lista inteira e cada categoria; buscas e combinações de filt
 - **Funciona com:** só produtos, nunca peças soltas. Um kit aparece quando é a base dele que recebe o produto, e não aparece na página de outro kit.
 - **Textos do catálogo que aparecem:** `Notes` do produto e das peças, e `LevelNotes`. `Notes` e `Source` das compatibilidades não aparecem.
 
+## Comparações
+
+`/comparacoes` lista as publicadas, e `/comparacoes/<slug>` mostra uma: os produtos com preço, o texto e a ficha lado a lado. A ficha só tem linhas com algum valor. Entre kits, ela é dividida por peça (base, volante, pedais).
+
 ## Página inicial
 
 Cada seção some quando não tem conteúdo. A base escolhida em "Funciona com o que eu tenho?" vai para a URL (`/?base=base-moza-r5`), então dá para compartilhar o resultado.

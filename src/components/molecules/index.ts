@@ -3,6 +3,7 @@ export { BaseCombobox } from "./base-combobox";
 export { Breadcrumb } from "./breadcrumb";
 export { CategoryLink } from "./category-link";
 export { CollapsibleReview } from "./collapsible-review";
+export { ComparedProductCard } from "./compared-product-card";
 export { ComparisonCard } from "./comparison-card";
 export { CompatibleItem } from "./compatible-item";
 export { FilterGroup } from "./filter-group";
