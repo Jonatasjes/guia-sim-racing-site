@@ -1,5 +1,3 @@
-export { BaseList } from "./base-list";
-export { BaseSelector } from "./base-selector";
 export { BuyBox } from "./buy-box";
 export { CategoryNav } from "./category-nav";
 export { ComparedProducts } from "./compared-products";
@@ -8,6 +6,8 @@ export { ComparisonSection } from "./comparison-section";
 export { ComparisonTable } from "./comparison-table";
 export { CompatibilityChecker } from "./compatibility-checker";
 export { CompatibilityPanel } from "./compatibility-panel";
+export { EquipmentList } from "./equipment-list";
+export { EquipmentSelector } from "./equipment-selector";
 export { HomeHero } from "./home-hero";
 export { LevelSection } from "./level-section";
 export { MoreProducts } from "./more-products";

@@ -33,7 +33,7 @@ export type HomeData = {
   reviews: ReviewCardData[];
 };
 
-/** Produto com base (a base avulsa ou um kit), para o teste de compatibilidade. */
-export type BaseOption = { id: string; slug: string; name: string; imageUrl: string | null; productType: ProductType };
+/** Produto para escolher no teste de compatibilidade. */
+export type EquipmentOption = { id: string; slug: string; name: string; imageUrl: string | null; productType: ProductType };
 
 export type CompatibleProducts = { items: ProductCardData[]; totalCount: number };

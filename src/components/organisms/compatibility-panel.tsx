@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 
 import { Eyebrow, Heading } from "@/components/atoms";
 import { ProductPhoto } from "@/components/molecules";
-import type { BaseOption } from "@/types/home";
+import type { EquipmentOption } from "@/types/home";
 
-import { BaseSelector } from "./base-selector";
+import { EquipmentSelector } from "./equipment-selector";
 
 type CompatibilityPanelProps = {
   id: string;
@@ -13,16 +13,18 @@ type CompatibilityPanelProps = {
   eyebrow?: string;
   title: string;
   description: string;
-  bases: BaseOption[];
-  selected: BaseOption | null;
-  /** Página onde o painel está: a base escolhida vai para a URL dela. */
+  options: EquipmentOption[];
+  /** Texto do campo enquanto nada foi escolhido. */
+  placeholder: string;
+  selected: EquipmentOption | null;
+  /** Página onde o painel está: o equipamento escolhido vai para a URL dela. */
   path: string;
   /** Resultado, dentro do painel. */
   children?: ReactNode;
 };
 
-/** Painel para escolher a base ou o kit, com a foto do escolhido. */
-export function CompatibilityPanel({ id, eyebrow, title, description, bases, selected, path, children }: CompatibilityPanelProps) {
+/** Painel para escolher o equipamento, com a foto do escolhido. */
+export function CompatibilityPanel({ id, eyebrow, title, description, options, placeholder, selected, path, children }: CompatibilityPanelProps) {
   return (
     <section
       id={id}
@@ -43,7 +45,7 @@ export function CompatibilityPanel({ id, eyebrow, title, description, bases, sel
             {title}
           </Heading>
           <p className="mb-4 mt-1.5 text-panel-muted">{description}</p>
-          <BaseSelector options={bases} selected={selected} path={path} />
+          <EquipmentSelector options={options} placeholder={placeholder} selected={selected} path={path} />
         </div>
         {selected && <ProductPhoto {...selected} sizes="224px" className="h-44 w-56 shrink-0 rounded-xl max-md:hidden" />}
       </div>

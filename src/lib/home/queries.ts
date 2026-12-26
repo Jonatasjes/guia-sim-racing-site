@@ -6,14 +6,10 @@ import { api } from "@/lib/api/client";
 import { orNull } from "@/lib/api/or-null";
 import { toComparisonCard } from "@/lib/comparisons/card";
 import { CATEGORY_ORDER } from "@/lib/labels";
-import { toProductCard, toProductPhoto } from "@/lib/products/card";
+import { toProductCard } from "@/lib/products/card";
 import { toReviewCard } from "@/lib/reviews/card";
-import type { ApiHome, BaseOption, CompatibleProducts, HomeData } from "@/types/home";
+import type { ApiHome, CompatibleProducts, HomeData } from "@/types/home";
 import type { ProductType } from "@/types/product";
-
-const PAGE_SIZE = 100;
-// Teto de segurança para não percorrer a listagem sem fim.
-const MAX_PAGES = 5;
 
 /** Quantos volantes e quantos pedais aparecem no teste de compatibilidade. */
 const COMPATIBLE_PER_TYPE = 2;
@@ -38,27 +34,6 @@ async function loadHome(): Promise<HomeData> {
   if (!data) throw new Error(`A API respondeu ${response.status}`);
 
   return toHome(data);
-}
-
-async function loadBases(): Promise<BaseOption[]> {
-  "use cache";
-  cacheLife("minutes");
-
-  const options: BaseOption[] = [];
-
-  for (let page = 1; page <= MAX_PAGES; page++) {
-    const { data, response } = await api.POST("/api/v1/products/filter", {
-      params: { query: { page, pageSize: PAGE_SIZE } },
-      // O filtro de torque só traz produtos que têm base: as avulsas e os kits.
-      body: { minPeakTorqueNm: 0 },
-    });
-    if (!data) throw new Error(`A API respondeu ${response.status}`);
-
-    options.push(...(data.items ?? []).map((item) => ({ ...toProductPhoto(item), id: item.id ?? "", slug: item.slug ?? "" })));
-    if (page * PAGE_SIZE >= (data.totalCount ?? 0)) break;
-  }
-
-  return options;
 }
 
 async function loadCompatible(baseId: string): Promise<CompatibleProducts> {
@@ -89,9 +64,6 @@ async function loadCompatible(baseId: string): Promise<CompatibleProducts> {
 
 /** Tudo o que a página inicial mostra. Null se a API não responder. */
 export const getHome = () => orNull("getHome", loadHome);
-
-/** Produtos que têm base, em ordem alfabética. Null se a API não responder. */
-export const getBases = () => orNull("getBases", loadBases);
 
 /** Volantes e pedais à venda que funcionam com a base. Null se a API não responder. */
 export const getCompatible = (baseId: string) => orNull("getCompatible", () => loadCompatible(baseId));

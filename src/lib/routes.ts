@@ -22,8 +22,8 @@ export const params = {
   maxPrice: "precomax",
   compatibleWith: "compativel",
   page: "pagina",
-  base: "base",
+  equipment: "equipamento",
 };
 
-/** Teste de compatibilidade já com a base ou o kit escolhido. */
-export const compatibilityHref = (slug: string) => `${routes.compatibility}?${new URLSearchParams({ [params.base]: slug })}`;
+/** Teste de compatibilidade já com o equipamento escolhido. */
+export const compatibilityHref = (slug: string) => `${routes.compatibility}?${new URLSearchParams({ [params.equipment]: slug })}`;

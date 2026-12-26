@@ -13,6 +13,17 @@ export const CATEGORY_LABELS: Record<ProductType, string> = {
   Accessory: "Acessórios",
 };
 
+/** Nome de um produto da categoria. */
+export const CATEGORY_SINGULAR: Record<ProductType, string> = {
+  WheelBase: "Base",
+  SteeringWheel: "Volante",
+  Pedal: "Pedal",
+  Shifter: "Câmbio",
+  Handbrake: "Freio de mão",
+  Kit: "Kit",
+  Accessory: "Acessório",
+};
+
 /** Como cada categoria aparece na URL (ex.: `/produtos?tipo=freios-de-mao`). */
 export const CATEGORY_SLUGS: Record<ProductType, string> = {
   WheelBase: "bases",

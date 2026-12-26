@@ -29,7 +29,7 @@ O padrão já serve para desenvolvimento. Para mudar, copie `.env.example` para 
 | Nível | O que é | Exemplos |
 | --- | --- | --- |
 | `atoms` | Peças básicas | `Button`, `Heading`, `Container`, `Logo` |
-| `molecules` | Alguns átomos juntos, com uma função só | `ProductCard`, `SearchForm`, `BaseCombobox` |
+| `molecules` | Alguns átomos juntos, com uma função só | `ProductCard`, `SearchForm`, `EquipmentCombobox` |
 | `organisms` | Blocos completos da tela | `SiteHeader`, `CompatibilityChecker`, `OfferSection` |
 | `templates` | Estrutura da página, sem dados | `SiteTemplate` |
 | pages (`app/`) | Rotas: buscam os dados e montam os organismos | `app/page.tsx` |
@@ -58,13 +58,17 @@ O Google indexa a lista inteira e cada categoria; buscas e combinações de filt
 
 - **Onde comprar:** o melhor preço primeiro, depois os outros atuais, os vistos há mais de 7 dias e os sem estoque. O botão usa o link de afiliado e, sem ele, o link do anúncio.
 - **Review:** o HTML do editor do admin passa por `lib/rich-text.ts`, que só deixa as marcações conhecidas. O texto abre fechado, com o começo à mostra (um texto curto aparece inteiro), e o vídeo fica sempre visível.
-- **Funciona com:** só produtos, nunca peças soltas. Um kit aparece quando é a base dele que recebe o produto, e não aparece na página de outro kit.
+- **Funciona com:** só produtos, nunca peças soltas. Um kit aparece quando é a base dele que recebe o produto, e não aparece na página de outro kit com base.
 - **Textos do catálogo que aparecem:** `Notes` do produto e das peças, e `LevelNotes`. `Notes` e `Source` das compatibilidades não aparecem.
 
 ## Comparações
 
 `/comparacoes` lista as publicadas, e `/comparacoes/<slug>` mostra uma: os produtos com preço, o texto e a ficha lado a lado. A ficha só tem linhas com algum valor. Entre kits, ela é dividida por peça (base, volante, pedais).
 
+## Compatibilidade
+
+`/compatibilidade` aceita qualquer produto, não só bases: `?equipamento=<slug>` mostra o que funciona com ele, pelas mesmas regras do "Funciona com" da página do produto. Sem nada escolhido, `?tipo=pedais` abre a lista naquela categoria.
+
 ## Página inicial
 
-Cada seção some quando não tem conteúdo. A base escolhida em "Funciona com o que eu tenho?" vai para a URL (`/?base=base-moza-r5`), então dá para compartilhar o resultado.
+Cada seção some quando não tem conteúdo. A base escolhida em "Funciona com o que eu tenho?" vai para a URL (`/?equipamento=base-moza-r5`), então dá para compartilhar o resultado.

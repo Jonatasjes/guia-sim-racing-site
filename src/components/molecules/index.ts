@@ -1,12 +1,12 @@
 export { ActiveFilterList } from "./active-filter-list";
-export { BaseCard } from "./base-card";
-export { BaseCombobox } from "./base-combobox";
 export { Breadcrumb } from "./breadcrumb";
 export { CategoryLink } from "./category-link";
 export { CollapsibleReview } from "./collapsible-review";
 export { ComparedProductCard } from "./compared-product-card";
 export { ComparisonCard } from "./comparison-card";
 export { CompatibleItem } from "./compatible-item";
+export { EquipmentCard } from "./equipment-card";
+export { EquipmentCombobox } from "./equipment-combobox";
 export { FilterGroup } from "./filter-group";
 export { LevelLink } from "./level-link";
 export { MobileMenu, type NavItem } from "./mobile-menu";

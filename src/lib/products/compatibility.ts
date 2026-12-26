@@ -9,10 +9,10 @@ const toLink = (part: ApiComponentReference): PartLink => ({ name: partName(part
 
 /**
  * Se vale mostrar o produto que traz a peça compatível. Um kit só interessa pela base dele (ex.: na página
- * de um câmbio, o G29) e nunca na página de outro kit: ninguém compra um kit só para usar o volante.
+ * de um câmbio, o G29) e nunca na página de outro kit com base: ninguém compra um kit só para usar o volante.
  */
-const isUseful = (product: ApiCompatibleProduct, part: ApiComponentReference, pageIsKit: boolean) =>
-  product.productType !== "Kit" || (!pageIsKit && part.componentType === "WheelBase");
+const isUseful = (product: ApiCompatibleProduct, part: ApiComponentReference, pageIsKitWithBase: boolean) =>
+  product.productType !== "Kit" || (!pageIsKitWithBase && part.componentType === "WheelBase");
 
 /**
  * Produtos que funcionam com o da página, por categoria. A compatibilidade é cadastrada entre peças, mas o
@@ -20,6 +20,8 @@ const isUseful = (product: ApiCompatibleProduct, part: ApiComponentReference, pa
  */
 export function toCompatibilityGroups(product: ApiProduct): CompatibilityGroup[] {
   const isKit = product.productType === "Kit";
+  // Um kit sem base (ex.: câmbio com freio de mão) ainda precisa de uma.
+  const isKitWithBase = isKit && (product.components ?? []).some((part) => part.componentType === "WheelBase");
   const items = new Map<string, CompatibleItem>();
 
   for (const part of product.components ?? []) {
@@ -41,7 +43,7 @@ export function toCompatibilityGroups(product: ApiProduct): CompatibilityGroup[]
 
       for (const compatible of product.compatibleProducts ?? []) {
         if (!compatible.id || !compatible.slug || !compatible.componentIds?.includes(other.id)) continue;
-        if (!isUseful(compatible, other, isKit)) continue;
+        if (!isUseful(compatible, other, isKitWithBase)) continue;
 
         const item = items.get(compatible.id) ?? { ...toProductPhoto(compatible), id: compatible.id, slug: compatible.slug, uses: [] };
         items.set(compatible.id, item);

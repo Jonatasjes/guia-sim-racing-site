@@ -3,10 +3,11 @@ import { Suspense } from "react";
 
 import { ButtonLink, Skeleton } from "@/components/atoms";
 import { ProductCard } from "@/components/molecules";
-import { getBases, getCompatible } from "@/lib/home/queries";
 import { formatCount } from "@/lib/format";
+import { getCompatible } from "@/lib/home/queries";
+import { getBases } from "@/lib/products/equipment";
 import { compatibilityHref, params, routes } from "@/lib/routes";
-import type { BaseOption } from "@/types/home";
+import type { EquipmentOption } from "@/types/home";
 
 import { CompatibilityPanel } from "./compatibility-panel";
 
@@ -17,7 +18,7 @@ export async function CompatibilityChecker({ searchParams }: Pick<PageProps<"/">
   const [bases, query] = await Promise.all([getBases(), searchParams]);
   if (!bases?.length) return null;
 
-  const selected = bases.find((base) => base.slug === query[params.base]) ?? null;
+  const selected = bases.find((base) => base.slug === query[params.equipment]) ?? null;
 
   return (
     <CompatibilityPanel
@@ -25,7 +26,8 @@ export async function CompatibilityChecker({ searchParams }: Pick<PageProps<"/">
       eyebrow="Compatibilidade"
       title="Funciona com o que eu tenho?"
       description="Escolha sua base ou kit para ver volantes e pedais que funcionam com ela."
-      bases={bases}
+      options={bases}
+      placeholder="Selecione sua base ou kit"
       selected={selected}
       path={routes.home}
     >
@@ -39,7 +41,7 @@ export async function CompatibilityChecker({ searchParams }: Pick<PageProps<"/">
   );
 }
 
-async function CompatibilityResults({ base }: { base: BaseOption }) {
+async function CompatibilityResults({ base }: { base: EquipmentOption }) {
   const compatible = await getCompatible(base.id);
 
   if (!compatible || compatible.items.length === 0) {

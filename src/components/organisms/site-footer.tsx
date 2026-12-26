@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import Link from "next/link";
 
 import { Container, Logo } from "@/components/atoms";
@@ -26,7 +27,16 @@ export function SiteFooter() {
         <p className="max-w-3xl text-sm text-muted">
           Alguns links são de afiliado. Podemos receber comissão, sem custo extra para você. Os preços podem mudar na loja.
         </p>
+        <Copyright />
       </Container>
     </footer>
   );
+}
+
+/** Em cache para o rodapé continuar estático: o ano vira sozinho, sem publicar o site de novo. */
+async function Copyright() {
+  "use cache";
+  cacheLife("days");
+
+  return <p className="text-sm text-muted">© {new Date().getFullYear()} Guia Sim Racing. Todos os direitos reservados.</p>;
 }
