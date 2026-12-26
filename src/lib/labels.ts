@@ -9,6 +9,9 @@ export const CATEGORY_LABELS: Record<ProductType, string> = {
   Pedal: "Pedais",
   Shifter: "Câmbios",
   Handbrake: "Freios de mão",
+  Cockpit: "Cockpits",
+  Seat: "Bancos",
+  MonitorStand: "Suportes de monitor",
   Kit: "Kits",
   Accessory: "Acessórios",
 };
@@ -20,6 +23,9 @@ export const CATEGORY_SINGULAR: Record<ProductType, string> = {
   Pedal: "Pedal",
   Shifter: "Câmbio",
   Handbrake: "Freio de mão",
+  Cockpit: "Cockpit",
+  Seat: "Banco",
+  MonitorStand: "Suporte de monitor",
   Kit: "Kit",
   Accessory: "Acessório",
 };
@@ -31,6 +37,9 @@ export const CATEGORY_SLUGS: Record<ProductType, string> = {
   Pedal: "pedais",
   Shifter: "cambios",
   Handbrake: "freios-de-mao",
+  Cockpit: "cockpits",
+  Seat: "bancos",
+  MonitorStand: "suportes-de-monitor",
   Kit: "kits",
   Accessory: "acessorios",
 };

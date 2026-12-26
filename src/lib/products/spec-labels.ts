@@ -22,6 +22,9 @@ export const PART_LABELS: Record<S["ComponentType"], string> = {
   Shifter: "Câmbio",
   Handbrake: "Freio de mão",
   Accessory: "Acessório",
+  Cockpit: "Cockpit",
+  Seat: "Banco",
+  MonitorStand: "Suporte de monitor",
 };
 
 /** Na página de um kit, com qual peça dele o produto funciona (ex.: "Para o volante do kit"). */
@@ -32,6 +35,9 @@ export const FOR_PART_LABELS: Record<S["ComponentType"], string> = {
   Shifter: "Para o câmbio",
   Handbrake: "Para o freio de mão",
   Accessory: "Para o acessório",
+  Cockpit: "Para o cockpit",
+  Seat: "Para o banco",
+  MonitorStand: "Para o suporte de monitor",
 };
 
 export const CONNECTION_TYPE_LABELS: Record<S["ConnectionType"], string> = {
@@ -136,4 +142,43 @@ export const ACCESSORY_TYPE_LABELS: Record<S["AccessoryType"], string> = {
   EmergencyStop: "Botão de emergência",
   PedalPlate: "Placa de pedais",
   Dashboard: "Painel",
+  ShifterMount: "Suporte de câmbio",
+  KeyboardMount: "Suporte de teclado",
+  HandbrakeMount: "Suporte de freio de mão",
+  SeatMount: "Suporte de banco",
+  PcConsoleTray: "Bandeja de PC/console",
+  ScreenExpansion: "Expansão de telas",
+  HeadsetWheelHolder: "Suporte de fone e volante",
+  CupPhoneHolder: "Porta-copo e celular",
+  CableOrganizer: "Porta-fios",
+  Deck: "Tablado",
+  Floor: "Assoalho",
+  PedalUpgrade: "Upgrade de pedal",
+  WheelBaseMount: "Suporte de base",
+  PhoneMount: "Suporte de celular",
+  ChairLock: "Trava de cadeira",
+  PedalBase: "Base de pedais",
+};
+
+export const COCKPIT_TYPE_LABELS: Record<S["CockpitType"], string> = {
+  WheelStand: "Suporte de volante",
+  Tubular: "Tubular",
+  AluminumProfile: "Perfil de alumínio",
+  SteelSheet: "Chapa de aço",
+};
+
+export const FRAME_MATERIAL_LABELS: Record<S["FrameMaterial"], string> = {
+  Steel: "Aço",
+  Aluminum: "Alumínio",
+  Iron: "Ferro",
+};
+
+export const SEAT_TYPE_LABELS: Record<S["SeatType"], string> = {
+  Reclining: "Reclinável",
+  Fixed: "Fixo",
+};
+
+export const MONITOR_MOUNT_STYLE_LABELS: Record<S["MonitorMountStyle"], string> = {
+  OnCockpit: "Preso ao cockpit",
+  FloorStanding: "De chão",
 };

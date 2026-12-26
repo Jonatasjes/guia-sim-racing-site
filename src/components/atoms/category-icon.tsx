@@ -1,4 +1,4 @@
-import { Boxes, Cable, CircleGauge, Footprints, Grip, Hand, LifeBuoy, type LucideIcon, type LucideProps } from "lucide-react";
+import { Armchair, Boxes, Cable, Car, CircleGauge, Footprints, Grip, Hand, LifeBuoy, Monitor, type LucideIcon, type LucideProps } from "lucide-react";
 
 import type { ProductType } from "@/types/product";
 
@@ -8,6 +8,9 @@ const ICONS: Record<ProductType, LucideIcon> = {
   Pedal: Footprints,
   Shifter: Grip,
   Handbrake: Hand,
+  Cockpit: Car,
+  Seat: Armchair,
+  MonitorStand: Monitor,
   Kit: Boxes,
   Accessory: Cable,
 };

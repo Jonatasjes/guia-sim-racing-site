@@ -3,16 +3,20 @@ import type { ApiComponentReference, ApiProductComponent, Spec } from "@/types/p
 
 import {
   ACCESSORY_TYPE_LABELS,
+  COCKPIT_TYPE_LABELS,
   CONNECTION_TYPE_LABELS,
   COOLING_LABELS,
   DRIVE_TYPE_LABELS,
+  FRAME_MATERIAL_LABELS,
   GRIP_LABELS,
   ITEM_TYPE_LABELS,
   MECHANISM_LABELS,
+  MONITOR_MOUNT_STYLE_LABELS,
   MOUNT_TYPE_LABELS,
   ORIENTATION_LABELS,
   PADDLE_SENSOR_LABELS,
   PEDAL_COMPOSITION_LABELS,
+  SEAT_TYPE_LABELS,
   SENSOR_LABELS,
   SHAPE_LABELS,
   SHIFTER_SENSOR_LABELS,
@@ -37,7 +41,24 @@ export const toSpecs = (items: SpecRow[]): Spec[] =>
 export const partName = (part: Pick<ApiComponentReference, "brand" | "model">) => [part.brand, part.model].filter(Boolean).join(" ");
 
 /** Ficha técnica de uma peça, com o que não foi informado. Peças do mesmo tipo têm sempre as mesmas linhas. */
-export function partSpecRows({ wheelBase: w, steeringWheel: s, pedal: p, shifter: sh, handbrake: h, accessory: a, ...part }: ApiProductComponent): SpecRow[] {
+/** Comprimento x largura x altura em cm; sem as três medidas, não aparece. */
+const dimensions = (length?: number | null, width?: number | null, height?: number | null) =>
+  length != null && width != null && height != null
+    ? `${formatDecimal(length)} x ${formatDecimal(width)} x ${formatDecimal(height)} cm`
+    : null;
+
+export function partSpecRows({
+  wheelBase: w,
+  steeringWheel: s,
+  pedal: p,
+  shifter: sh,
+  handbrake: h,
+  accessory: a,
+  cockpit: c,
+  seat: st,
+  monitorStand: m,
+  ...part
+}: ApiProductComponent): SpecRow[] {
   return [
     ...(w
       ? ([
@@ -104,8 +125,46 @@ export function partSpecRows({ wheelBase: w, steeringWheel: s, pedal: p, shifter
           ["Mesma unidade que", h.combinedWith && partName(h.combinedWith)],
         ] as SpecRow[])
       : []),
+    ...(c
+      ? ([
+          ["Tipo", label(c.cockpitType, COCKPIT_TYPE_LABELS)],
+          ["Dobrável", yesNo(c.foldable)],
+          ["Material da estrutura", label(c.frameMaterial, FRAME_MATERIAL_LABELS)],
+          ["Perfil de alumínio", c.profileSize],
+          ["Torque máximo da base", measure(c.maxTorqueNm, "Nm")],
+          ["Fixação da base", labelList(c.wheelBaseMounts, MOUNT_TYPE_LABELS)],
+          ["Banco incluso", yesNo(c.seatIncluded)],
+          ["Tipo de banco", label(c.seatType, SEAT_TYPE_LABELS)],
+          ["Suporte de câmbio", yesNo(c.includesShifterMount)],
+          ["Suporte de monitor", yesNo(c.includesMonitorMount)],
+          ["Peso máximo do piloto", measure(c.maxUserWeightKg, "kg")],
+          ["Dimensões (C x L x A)", dimensions(c.lengthCm, c.widthCm, c.heightCm)],
+        ] as SpecRow[])
+      : []),
+    ...(st
+      ? ([
+          ["Tipo", label(st.seatType, SEAT_TYPE_LABELS)],
+          ["Revestimento", st.coverMaterial],
+          ["Concha", st.shellMaterial],
+          ["Fixação", labelList(st.mountTypes, MOUNT_TYPE_LABELS)],
+          ["Trilhos inclusos", yesNo(st.slidersIncluded)],
+          ["Largura do assento", measure(st.seatWidthCm, "cm")],
+          ["Peso máximo do piloto", measure(st.maxUserWeightKg, "kg")],
+        ] as SpecRow[])
+      : []),
+    ...(m
+      ? ([
+          ["Montagem", label(m.mountStyle, MONITOR_MOUNT_STYLE_LABELS)],
+          ["Monitores", m.monitorCount?.toString()],
+          ["Tela máxima", measure(m.maxScreenSizeInch, "polegadas")],
+          ["Carga por monitor", measure(m.maxLoadPerMonitorKg, "kg")],
+          ["Padrão VESA", m.vesaPatterns],
+          ["Altura ajustável", yesNo(m.adjustableHeight)],
+        ] as SpecRow[])
+      : []),
     ["Tipo de acessório", label(a?.accessoryType, ACCESSORY_TYPE_LABELS)],
-    ["Conexão", labelList(part.connections, CONNECTION_TYPE_LABELS)],
+    // Cockpits, bancos e suportes de monitor não têm ligação elétrica.
+    ["Conexão", c || st || m ? null : labelList(part.connections, CONNECTION_TYPE_LABELS)],
     ["Peso", measure(part.weightKg, "kg")],
   ];
 }

@@ -228,7 +228,8 @@ export interface paths {
          * Importa a planilha do catálogo (.xlsx) e cadastra ou atualiza componentes, produtos,
          *     composição dos produtos e compatibilidades, usando o SKU como chave.
          * @description A planilha precisa ter as abas WheelBases, SteeringWheels, Pedals, Shifters, Handbrakes,
-         *     Accessories, Products, ProductComponents e Compatibility, com os cabeçalhos na linha 1.
+         *     Accessories, Cockpits, Seats, MonitorStands, Products, ProductComponents e Compatibility,
+         *     com os cabeçalhos na linha 1. As abas Cockpits, Seats e MonitorStands não têm a coluna Connection.
          *     A importação é tudo ou nada: se alguma linha tiver erro, nada é salvo e a resposta lista
          *     todos os erros com aba, linha e campo. O review (texto e vídeo) não faz parte da planilha:
          *     as colunas ReviewContent e YoutubeUrl, se existirem, são ignoradas.
@@ -2652,21 +2653,25 @@ export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
         /** @enum {string} */
-        AccessoryType: "Adapter" | "ButtonBox" | "EmergencyStop" | "PedalPlate" | "Dashboard";
+        AccessoryType: "Adapter" | "ButtonBox" | "EmergencyStop" | "PedalPlate" | "Dashboard" | "ShifterMount" | "KeyboardMount" | "HandbrakeMount" | "SeatMount" | "PcConsoleTray" | "ScreenExpansion" | "HeadsetWheelHolder" | "CupPhoneHolder" | "CableOrganizer" | "Deck" | "Floor" | "PedalUpgrade" | "WheelBaseMount" | "PhoneMount" | "ChairLock" | "PedalBase";
         /** @enum {string} */
         CatalogStatus: "Active" | "Discontinued";
         /** @enum {string} */
+        CockpitType: "WheelStand" | "Tubular" | "AluminumProfile" | "SteelSheet";
+        /** @enum {string} */
         ComparisonStatus: "Draft" | "Published";
         /** @enum {string} */
-        CompatibilityType: "WheelToBase" | "HubToBase" | "RimToHub" | "PedalToBase" | "PedalToPedal" | "ShifterToBase" | "HandbrakeToBase" | "AdapterToBase" | "AccessoryToBase";
+        CompatibilityType: "WheelToBase" | "HubToBase" | "RimToHub" | "PedalToBase" | "PedalToPedal" | "ShifterToBase" | "HandbrakeToBase" | "AdapterToBase" | "AccessoryToBase" | "BaseToCockpit" | "PedalToCockpit" | "ShifterToCockpit" | "HandbrakeToCockpit" | "SeatToCockpit" | "MonitorStandToCockpit" | "AccessoryToCockpit" | "AccessoryToMonitorStand" | "AccessoryToSeat" | "AccessoryToPedal";
         /** @enum {string} */
-        ComponentType: "WheelBase" | "SteeringWheel" | "Pedal" | "Shifter" | "Handbrake" | "Accessory";
+        ComponentType: "WheelBase" | "SteeringWheel" | "Pedal" | "Shifter" | "Handbrake" | "Accessory" | "Cockpit" | "Seat" | "MonitorStand";
         /** @enum {string} */
         ConnectionMode: "Direct" | "ViaBase" | "Adapter" | "Usb";
         /** @enum {string} */
         ConnectionType: "Usb" | "ViaWheelBase" | "Wireless" | "Bluetooth" | "ViaPedalSet";
         /** @enum {string} */
         CoolingType: "Passive" | "Active";
+        /** @enum {string} */
+        FrameMaterial: "Steel" | "Aluminum" | "Iron";
         /** @enum {string} */
         GripMaterial: "Leather" | "SyntheticLeather" | "Suede" | "Silicone" | "Rubber";
         /** @enum {string} */
@@ -2677,6 +2682,8 @@ export interface components {
         ImportedListingStatus: "New" | "Existing" | "Invalid";
         /** @enum {string} */
         ListingStatus: "Current" | "Suspicious" | "OutOfStock" | "Outdated" | "NoPrice" | "Inactive";
+        /** @enum {string} */
+        MonitorMountStyle: "OnCockpit" | "FloorStanding";
         /** @enum {string} */
         MountType: "DeskClamp" | "Bottom" | "Front" | "Side";
         /** @enum {string} */
@@ -2700,7 +2707,7 @@ export interface components {
         /** @enum {string} */
         ProductSort: "Name" | "WithPriceFirst";
         /** @enum {string} */
-        ProductType: "WheelBase" | "SteeringWheel" | "Pedal" | "Shifter" | "Handbrake" | "Accessory" | "Kit";
+        ProductType: "WheelBase" | "SteeringWheel" | "Pedal" | "Shifter" | "Handbrake" | "Accessory" | "Kit" | "Cockpit" | "Seat" | "MonitorStand";
         RequestAddImagesJson: {
             imageUrls?: string[] | null;
         };
@@ -2857,6 +2864,27 @@ export interface components {
             /** Format: date-time */
             lastImportAt?: string | null;
         };
+        ResponseCockpitDetailsJson: {
+            cockpitType?: components["schemas"]["CockpitType"];
+            foldable?: boolean | null;
+            frameMaterial?: components["schemas"]["FrameMaterial"];
+            profileSize?: string | null;
+            /** Format: double */
+            maxTorqueNm?: number | null;
+            wheelBaseMounts?: components["schemas"]["MountType"][] | null;
+            seatIncluded?: boolean | null;
+            seatType?: components["schemas"]["SeatType"];
+            includesShifterMount?: boolean | null;
+            includesMonitorMount?: boolean | null;
+            /** Format: double */
+            maxUserWeightKg?: number | null;
+            /** Format: double */
+            lengthCm?: number | null;
+            /** Format: double */
+            widthCm?: number | null;
+            /** Format: double */
+            heightCm?: number | null;
+        };
         ResponseComparisonJson: {
             /** Format: uuid */
             id?: string;
@@ -2979,6 +3007,9 @@ export interface components {
             shifter?: components["schemas"]["ResponseShifterDetailsJson"];
             handbrake?: components["schemas"]["ResponseHandbrakeDetailsJson"];
             accessory?: components["schemas"]["ResponseAccessoryDetailsJson"];
+            cockpit?: components["schemas"]["ResponseCockpitDetailsJson"];
+            seat?: components["schemas"]["ResponseSeatDetailsJson"];
+            monitorStand?: components["schemas"]["ResponseMonitorStandDetailsJson"];
             compatibilities?: components["schemas"]["ResponseCompatibilityJson"][] | null;
             products?: components["schemas"]["ResponseComponentProductJson"][] | null;
         };
@@ -3098,6 +3129,17 @@ export interface components {
             /** Format: date-time */
             lastErrorAt?: string | null;
         };
+        ResponseMonitorStandDetailsJson: {
+            mountStyle?: components["schemas"]["MonitorMountStyle"];
+            /** Format: int32 */
+            monitorCount?: number | null;
+            /** Format: double */
+            maxScreenSizeInch?: number | null;
+            /** Format: double */
+            maxLoadPerMonitorKg?: number | null;
+            vesaPatterns?: string | null;
+            adjustableHeight?: boolean | null;
+        };
         ResponsePedalDetailsJson: {
             composition?: components["schemas"]["PedalComposition"];
             throttleSensor?: components["schemas"]["PedalSensor"];
@@ -3203,6 +3245,9 @@ export interface components {
             shifter?: components["schemas"]["ResponseShifterDetailsJson"];
             handbrake?: components["schemas"]["ResponseHandbrakeDetailsJson"];
             accessory?: components["schemas"]["ResponseAccessoryDetailsJson"];
+            cockpit?: components["schemas"]["ResponseCockpitDetailsJson"];
+            seat?: components["schemas"]["ResponseSeatDetailsJson"];
+            monitorStand?: components["schemas"]["ResponseMonitorStandDetailsJson"];
             compatibilities?: components["schemas"]["ResponseCompatibilityJson"][] | null;
             /** Format: int32 */
             quantity?: number;
@@ -3322,6 +3367,17 @@ export interface components {
             /** Format: int32 */
             count?: number;
         };
+        ResponseSeatDetailsJson: {
+            seatType?: components["schemas"]["SeatType"];
+            coverMaterial?: string | null;
+            shellMaterial?: string | null;
+            mountTypes?: components["schemas"]["MountType"][] | null;
+            slidersIncluded?: boolean | null;
+            /** Format: double */
+            seatWidthCm?: number | null;
+            /** Format: double */
+            maxUserWeightKg?: number | null;
+        };
         ResponseSellerJson: {
             /** Format: uuid */
             id?: string;
@@ -3383,6 +3439,8 @@ export interface components {
             mountTypes?: components["schemas"]["MountType"][] | null;
             hasDisplay?: boolean;
         };
+        /** @enum {string} */
+        SeatType: "Reclining" | "Fixed";
         /** @enum {string} */
         SellerType: "Store" | "Marketplace";
         /** @enum {string} */
