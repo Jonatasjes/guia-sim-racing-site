@@ -2384,6 +2384,56 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lista os reviews para o site, do mais novo para o mais antigo.
+         * @description Só entram produtos ativados, mesmo com login. O texto completo vem na busca do produto. A paginação segue
+         *     as mesmas regras da listagem de produtos.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Página atual, começando em 1. */
+                    page?: number;
+                    /** @description Quantidade de reviews por página (máximo 100). */
+                    pageSize?: number;
+                };
+                header?: {
+                    /** @description Idioma da resposta. Valores aceitos: pt-BR, en, es. */
+                    "Accept-Language"?: string;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain; ver=1.0": components["schemas"]["ResponseProductReviewJsonResponseListPaginatedJson"];
+                        "application/json; ver=1.0": components["schemas"]["ResponseProductReviewJsonResponseListPaginatedJson"];
+                        "text/json; ver=1.0": components["schemas"]["ResponseProductReviewJsonResponseListPaginatedJson"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/sellers": {
         parameters: {
             query?: never;
@@ -3241,6 +3291,15 @@ export interface components {
             publishedAt?: string;
             hasText?: boolean;
             youtubeUrl?: string | null;
+        };
+        ResponseProductReviewJsonResponseListPaginatedJson: {
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            pageSize?: number;
+            /** Format: int32 */
+            totalCount?: number;
+            items?: components["schemas"]["ResponseProductReviewJson"][] | null;
         };
         ResponseProductSummaryJson: {
             /** Format: uuid */

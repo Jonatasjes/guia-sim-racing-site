@@ -19,8 +19,15 @@ const SIZES = {
   wide: "(min-width: 768px) 640px, 100vw",
 };
 
+type ReviewCardProps = {
+  review: ReviewCardData;
+  size?: ReviewCardSize;
+  /** 2 quando não há um título de seção acima dos cards. */
+  titleLevel?: 2 | 3;
+};
+
 /** Chamada para o review de um produto, com data e formato. */
-export function ReviewCard({ review, size = "default" }: { review: ReviewCardData; size?: ReviewCardSize }) {
+export function ReviewCard({ review, size = "default", titleLevel = 3 }: ReviewCardProps) {
   const Icon = review.hasVideo ? CirclePlay : FileText;
   const format = review.hasVideo ? (review.hasText ? "Vídeo e texto" : "Vídeo") : "Texto";
 
@@ -36,8 +43,8 @@ export function ReviewCard({ review, size = "default" }: { review: ReviewCardDat
             {format} · <time dateTime={review.publishedAt}>{formatDate(review.publishedAt)}</time>
           </span>
         </p>
-        <Heading level={3} className="mt-1 line-clamp-2">
-          <Link href={routes.product(review.slug)} className="outline-none after:absolute after:inset-0">
+        <Heading level={titleLevel} className="mt-1 line-clamp-2 !text-lg max-sm:!text-base">
+          <Link href={routes.review(review.slug)} className="outline-none after:absolute after:inset-0">
             <span className="sr-only">Review: </span>
             {review.name}
           </Link>

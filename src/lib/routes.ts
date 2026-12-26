@@ -6,6 +6,8 @@ export const routes = {
   comparisons: "/comparacoes",
   comparison: (slug: string) => `/comparacoes/${slug}`,
   reviews: "/reviews",
+  /** O endereço do review é o do produto. */
+  review: (slug: string) => `/reviews/${slug}`,
   /** O teste de compatibilidade fica na página inicial. */
   compatibility: "/#compatibilidade",
 };

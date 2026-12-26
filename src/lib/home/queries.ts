@@ -7,7 +7,8 @@ import { orNull } from "@/lib/api/or-null";
 import { toComparisonCard } from "@/lib/comparisons/card";
 import { CATEGORY_ORDER } from "@/lib/labels";
 import { toProductCard, toProductPhoto } from "@/lib/products/card";
-import type { ApiHome, ApiProductReview, BaseOption, CompatibleProducts, HomeData } from "@/types/home";
+import { toReviewCard } from "@/lib/reviews/card";
+import type { ApiHome, BaseOption, CompatibleProducts, HomeData } from "@/types/home";
 import type { ProductType } from "@/types/product";
 
 const PAGE_SIZE = 100;
@@ -17,14 +18,6 @@ const MAX_PAGES = 5;
 /** Quantos volantes e quantos pedais aparecem no teste de compatibilidade. */
 const COMPATIBLE_PER_TYPE = 2;
 
-const toReview = (item: ApiProductReview) => ({
-  ...toProductPhoto(item),
-  slug: item.slug ?? "",
-  publishedAt: item.publishedAt ?? "",
-  hasText: item.hasText ?? false,
-  hasVideo: Boolean(item.youtubeUrl),
-});
-
 function toHome(data: ApiHome): HomeData {
   return {
     categories: (data.productTypes ?? [])
@@ -33,7 +26,7 @@ function toHome(data: ApiHome): HomeData {
     levels: (data.targetLevels ?? []).flatMap((item) => (item.targetLevel ? [{ level: item.targetLevel, count: item.count ?? 0 }] : [])),
     offers: (data.offers ?? []).map(toProductCard),
     comparisons: (data.comparisons ?? []).map(toComparisonCard),
-    reviews: (data.reviews ?? []).map(toReview),
+    reviews: (data.reviews ?? []).map(toReviewCard),
   };
 }
 
