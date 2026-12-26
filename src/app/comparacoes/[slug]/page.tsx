@@ -59,7 +59,7 @@ async function Comparison({ params }: Pick<Props, "params">) {
     );
   }
 
-  const { title, summary, updatedAt, html, products, groups } = comparison;
+  const { title, summary, updatedAt, html, videoId, products, groups } = comparison;
   const [offers, others] = await Promise.all([
     Promise.all(products.map((product) => getOffers(product.id))),
     getOtherComparisons(comparison, OTHERS_COUNT),
@@ -81,7 +81,7 @@ async function Comparison({ params }: Pick<Props, "params">) {
       }
     >
       <ComparedProducts products={products} offers={offers} />
-      <ComparisonArticle id="qual-escolher" html={html} others={others}>
+      <ComparisonArticle id="qual-escolher" title={title} html={html} videoId={videoId} others={others}>
         <ComparisonTable key={comparison.slug} id="ficha" products={products} groups={groups} />
       </ComparisonArticle>
     </PageTemplate>

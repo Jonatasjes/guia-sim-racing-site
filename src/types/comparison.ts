@@ -22,6 +22,8 @@ export type ComparisonDetail = {
   updatedAt: string;
   /** Texto da comparação, já limpo. Vazio quando não há. */
   html: string;
+  /** Id do vídeo no YouTube. Null quando não há vídeo. */
+  videoId: string | null;
   products: ComparedProduct[];
   groups: ComparisonGroup[];
 };

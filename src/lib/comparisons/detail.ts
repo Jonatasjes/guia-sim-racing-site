@@ -5,6 +5,7 @@ import { toProductPhoto } from "@/lib/products/card";
 import { CONNECTION_TYPE_LABELS, PART_LABELS, PLATFORM_LABELS } from "@/lib/products/spec-labels";
 import { labelList, measure, partName, partSpecRows } from "@/lib/products/specs";
 import { toReviewHtml } from "@/lib/rich-text";
+import { youtubeVideoId } from "@/lib/url";
 import type { ApiComparedProduct, ApiComparisonPage, ComparisonDetail, ComparisonGroup, ComparisonRow } from "@/types/comparison";
 import type { ApiProductComponent } from "@/types/product-detail";
 
@@ -78,6 +79,7 @@ export function toComparisonDetail(data: ApiComparisonPage): ComparisonDetail {
     summary: data.summary ?? null,
     updatedAt: data.updatedAt ?? "",
     html: toReviewHtml(data.content),
+    videoId: youtubeVideoId(data.youtubeUrl),
     products: products.map((product) => ({
       ...toProductPhoto(product),
       id: product.id ?? "",
