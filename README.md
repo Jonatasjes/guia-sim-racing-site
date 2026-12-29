@@ -70,6 +70,15 @@ O Google indexa a lista inteira e cada categoria; buscas e combinações de filt
 
 `/compatibilidade` aceita qualquer produto, não só bases: `?equipamento=<slug>` mostra o que funciona com ele, pelas mesmas regras do "Funciona com" da página do produto. Sem nada escolhido, `?tipo=pedais` abre a lista naquela categoria.
 
+## Google
+
+- **`SITE_URL`:** configure com o endereço público, sem barra no fim, **antes do build**. Sem ela, o sitemap e os links para o Google saem com `localhost`.
+- **`/sitemap.xml`** (`app/sitemap.ts`): páginas fixas, categorias, produtos, reviews e comparações. O que for publicado entra sozinho. Se a API não responder, dá erro em vez de sair incompleto.
+- **`/robots.txt`** (`app/robots.ts`): libera tudo. Buscas e filtros ficam fora do Google pelo `noindex` da própria página.
+- **Dados estruturados** (`lib/structured-data.ts`): faixa de preço no produto, review, comparação (como artigo), caminho da página e nome do site. Só entra o que o visitante também vê, e produto sem preço atual não leva marcação de preço.
+
+Uma página nova e fixa precisa ser incluída na lista do `app/sitemap.ts`.
+
 ## Páginas institucionais
 
 `/sobre` e `/privacidade`, com links no rodapé. O texto fica na própria página.

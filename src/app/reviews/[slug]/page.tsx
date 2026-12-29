@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
-import { Container, Skeleton } from "@/components/atoms";
+import { Container, JsonLd, Skeleton } from "@/components/atoms";
 import { Breadcrumb, StatePanel } from "@/components/molecules";
 import { OtherReviews, ReviewArticle } from "@/components/organisms";
 import { PageTemplate } from "@/components/templates";
@@ -13,6 +13,7 @@ import { formatDate } from "@/lib/format";
 import { getOffers, getProduct } from "@/lib/products/detail-queries";
 import { getReviews, pickOtherReviews } from "@/lib/reviews/queries";
 import { routes } from "@/lib/routes";
+import { breadcrumbData, reviewData } from "@/lib/structured-data";
 
 type Props = PageProps<"/reviews/[slug]">;
 
@@ -71,10 +72,17 @@ async function Review({ params }: Pick<Props, "params">) {
   const [offers, reviews] = await Promise.all([getOffers(product.id), getReviews()]);
   // A data só vem na lista de reviews. Sem ela, a página abre do mesmo jeito.
   const publishedAt = reviews?.find((review) => review.slug === product.slug)?.publishedAt;
+  const links = [{ href: routes.reviews, label: "Reviews" }];
 
   return (
     <PageTemplate
-      breadcrumb={<Breadcrumb links={[{ href: routes.reviews, label: "Reviews" }]} current={product.name} />}
+      breadcrumb={
+        <>
+          <JsonLd data={reviewData(product, publishedAt)} />
+          <JsonLd data={breadcrumbData([...links, { href: routes.review(product.slug), label: product.name }])} />
+          <Breadcrumb links={links} current={product.name} />
+        </>
+      }
       title={`Review: ${product.name}`}
       summary={
         publishedAt && (

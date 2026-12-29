@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
-import { Container, Skeleton } from "@/components/atoms";
+import { Container, JsonLd, Skeleton } from "@/components/atoms";
 import { Breadcrumb, SectionNav, StatePanel } from "@/components/molecules";
 import {
   BuyBox,
@@ -22,6 +22,7 @@ import { CATEGORY_LABELS } from "@/lib/labels";
 import { getProduct, getProductExtras } from "@/lib/products/detail-queries";
 import { productsHref } from "@/lib/products/filters";
 import { routes } from "@/lib/routes";
+import { breadcrumbData, productData } from "@/lib/structured-data";
 
 type Props = PageProps<"/produtos/[slug]">;
 
@@ -92,16 +93,19 @@ async function Product({ params }: Pick<Props, "params">) {
     { id: SECTIONS.similar, label: "Outras opções", visible: similar.length > 0 },
   ].filter((section) => section.visible);
 
+  const links = [
+    { href: routes.products, label: "Produtos" },
+    { href: productsHref({ types: [product.productType] }), label: CATEGORY_LABELS[product.productType] },
+  ];
+
   return (
     <ProductTemplate
       breadcrumb={
-        <Breadcrumb
-          links={[
-            { href: routes.products, label: "Produtos" },
-            { href: productsHref({ types: [product.productType] }), label: CATEGORY_LABELS[product.productType] },
-          ]}
-          current={product.name}
-        />
+        <>
+          <JsonLd data={productData(product, offers)} />
+          <JsonLd data={breadcrumbData([...links, { href: routes.product(product.slug), label: product.name }])} />
+          <Breadcrumb links={links} current={product.name} />
+        </>
       }
       // A chave volta para a primeira foto ao ir de um produto para outro.
       gallery={<ProductGallery key={product.id} name={product.name} productType={product.productType} imageUrls={product.imageUrls} />}

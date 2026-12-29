@@ -15,6 +15,7 @@ export type ComparisonCardData = {
   slug: string;
   title: string;
   summary: string | null;
+  updatedAt: string;
   products: ProductPhotoData[];
 };
 

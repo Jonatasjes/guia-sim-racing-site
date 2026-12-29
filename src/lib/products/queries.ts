@@ -88,9 +88,12 @@ async function loadCatalog(): Promise<CatalogEntry[]> {
   return entries;
 }
 
+/** O catálogo inteiro, resumido. Null se a API não responder. */
+export const getCatalog = () => orNull("getCatalog", loadCatalog);
+
 /** Uma página da listagem, com o catálogo resumido para montar os filtros. */
 export async function getProductListing(filters: ProductFilters, page: number): Promise<ProductListing> {
-  const catalog = await orNull("getCatalog", loadCatalog);
+  const catalog = await getCatalog();
   if (!catalog) return { status: "error" };
 
   const compatible = catalog.find((product) => product.slug === filters.compatibleWith) ?? null;

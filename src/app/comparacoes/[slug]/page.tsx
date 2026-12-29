@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
-import { Container, Skeleton } from "@/components/atoms";
+import { Container, JsonLd, Skeleton } from "@/components/atoms";
 import { Breadcrumb, StatePanel } from "@/components/molecules";
 import { ComparedProducts, ComparisonArticle, ComparisonTable } from "@/components/organisms";
 import { PageTemplate } from "@/components/templates";
@@ -12,6 +12,7 @@ import { getComparison, getOtherComparisons } from "@/lib/comparisons/queries";
 import { formatDate, formatList } from "@/lib/format";
 import { getOffers } from "@/lib/products/detail-queries";
 import { routes } from "@/lib/routes";
+import { breadcrumbData, comparisonData } from "@/lib/structured-data";
 
 type Props = PageProps<"/comparacoes/[slug]">;
 
@@ -64,10 +65,17 @@ async function Comparison({ params }: Pick<Props, "params">) {
     Promise.all(products.map((product) => getOffers(product.id))),
     getOtherComparisons(comparison, OTHERS_COUNT),
   ]);
+  const links = [{ href: routes.comparisons, label: "Comparações" }];
 
   return (
     <PageTemplate
-      breadcrumb={<Breadcrumb links={[{ href: routes.comparisons, label: "Comparações" }]} current={title} />}
+      breadcrumb={
+        <>
+          <JsonLd data={comparisonData(comparison)} />
+          <JsonLd data={breadcrumbData([...links, { href: routes.comparison(comparison.slug), label: title }])} />
+          <Breadcrumb links={links} current={title} />
+        </>
+      }
       title={title}
       summary={
         <>

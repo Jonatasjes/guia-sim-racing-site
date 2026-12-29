@@ -2,14 +2,16 @@ import { CircleAlert } from "lucide-react";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
-import { Container, Skeleton } from "@/components/atoms";
+import { Container, JsonLd, Skeleton } from "@/components/atoms";
 import { StatePanel } from "@/components/molecules";
 import { CategoryNav, CompatibilityChecker, ComparisonSection, HomeHero, LevelSection, OfferSection, ReviewSection } from "@/components/organisms";
 import { getHome } from "@/lib/home/queries";
+import { siteData } from "@/lib/structured-data";
 
 export default function HomePage({ searchParams }: PageProps<"/">) {
   return (
     <>
+      <JsonLd data={siteData()} />
       <HomeHero />
       <Container className="grid gap-10 pb-16 pt-7 max-sm:gap-8 max-sm:pt-6">
         <Suspense fallback={<HomeSkeleton />}>
