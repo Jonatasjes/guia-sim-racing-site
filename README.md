@@ -70,6 +70,13 @@ O Google indexa a lista inteira e cada categoria; buscas e combinações de filt
 
 `/compatibilidade` aceita qualquer produto, não só bases: `?equipamento=<slug>` mostra o que funciona com ele, pelas mesmas regras do "Funciona com" da página do produto. Sem nada escolhido, `?tipo=pedais` abre a lista naquela categoria.
 
+## Páginas institucionais
+
+`/sobre` e `/privacidade`, com links no rodapé. O texto fica na própria página.
+
+- **E-mail de contato:** preencha `CONTACT_EMAIL` em `lib/contact.ts` e ele aparece nas duas.
+- **Privacidade:** descreve o que o site faz hoje. Ao incluir medição de visitas, anúncios, formulário ou login, atualize o texto e a data.
+
 ## Página inicial
 
 Cada seção some quando não tem conteúdo. A base escolhida em "Funciona com o que eu tenho?" vai para a URL (`/?equipamento=base-moza-r5`), então dá para compartilhar o resultado.

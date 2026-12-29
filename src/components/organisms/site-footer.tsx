@@ -8,6 +8,8 @@ const LINKS = [
   { href: routes.products, label: "Produtos" },
   { href: routes.comparisons, label: "Comparações" },
   { href: routes.reviews, label: "Reviews" },
+  { href: routes.about, label: "Sobre" },
+  { href: routes.privacy, label: "Privacidade" },
 ];
 
 export function SiteFooter() {

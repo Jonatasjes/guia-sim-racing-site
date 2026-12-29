@@ -9,6 +9,8 @@ export const routes = {
   /** O endereço do review é o do produto. */
   review: (slug: string) => `/reviews/${slug}`,
   compatibility: "/compatibilidade",
+  about: "/sobre",
+  privacy: "/privacidade",
 };
 
 /** Parâmetros da URL. */

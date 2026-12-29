@@ -22,5 +22,6 @@ export { Section } from "./section";
 export { SectionNav } from "./section-nav";
 export { SpecList } from "./spec-list";
 export { StatePanel } from "./state-panel";
+export { TextSection } from "./text-section";
 export { ThemeToggle } from "./theme-toggle";
 export { YouTubeEmbed } from "./youtube-embed";
