@@ -22,6 +22,7 @@ O padrão já serve para desenvolvimento. Para mudar, copie `.env.example` para 
 
 - **Dados:** só Server Components chamam a API, com `"use cache"` por alguns minutos. O browser nunca fala com ela. O client (`lib/api/client.ts`) não tem login, então só enxerga o que é aberto ao site.
 - **API fora do ar:** a página abre assim mesmo, com um aviso. O erro não fica em cache.
+- **Falha inesperada:** `app/error.tsx` mostra o aviso com "Tentar de novo", mantendo cabeçalho e rodapé; `app/global-error.tsx` cobre falhas no próprio layout. O código que aparece na tela é o mesmo do log do servidor.
 - **Tipos:** vêm sempre de `lib/api/schema.d.ts`, nunca escritos à mão.
 
 **Componentes em Atomic Design**, com as mesmas regras do admin. Cada nível só usa os de baixo, e a importação é sempre pelo `index.ts`:

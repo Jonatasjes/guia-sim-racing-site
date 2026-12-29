@@ -18,3 +18,20 @@ export function applyTheme(theme: Theme) {
     // Sem acesso ao localStorage (modo privado, por exemplo): o tema vale só até recarregar.
   }
 }
+
+/** Faz o mesmo que o script do <head>, para a página de erro geral, que não passa pelo layout. */
+export function restoreTheme() {
+  let theme: string | null = null;
+
+  try {
+    theme = localStorage.getItem(THEME_STORAGE_KEY);
+  } catch {
+    // Sem acesso ao localStorage: vale o tema do sistema.
+  }
+
+  if (theme !== "light" && theme !== "dark") {
+    theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+
+  document.documentElement.dataset.theme = theme;
+}
