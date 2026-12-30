@@ -7,7 +7,13 @@ import { orNull } from "@/lib/api/or-null";
 import { toProductCard } from "@/lib/products/card";
 import { toReviewHtml } from "@/lib/rich-text";
 import { isHttpUrl } from "@/lib/url";
-import type { ApiSetupSummary, SetupCardData, SetupDetail } from "@/types/setup";
+import type { ApiSetupSummary, SetupCardData, SetupDetail, SetupItem } from "@/types/setup";
+
+const toItem = (product: NonNullable<ApiSetupSummary["products"]>[number]): SetupItem => ({
+  ...toProductCard(product),
+  storeUrl: [product.bestPrice?.affiliateUrl, product.bestPrice?.url].find(isHttpUrl) ?? null,
+  isAffiliate: isHttpUrl(product.bestPrice?.affiliateUrl),
+});
 
 const toSetupCard = (item: ApiSetupSummary): SetupCardData => ({
   slug: item.slug ?? "",
@@ -16,11 +22,8 @@ const toSetupCard = (item: ApiSetupSummary): SetupCardData => ({
   platforms: item.platforms ?? [],
   total: item.totalPrice ?? null,
   updatedAt: item.updatedAt ?? "",
-  items: (item.products ?? []).map((product) => ({
-    ...toProductCard(product),
-    storeUrl: [product.bestPrice?.affiliateUrl, product.bestPrice?.url].find(isHttpUrl) ?? null,
-    isAffiliate: isHttpUrl(product.bestPrice?.affiliateUrl),
-  })),
+  items: (item.products ?? []).map(toItem),
+  options: (item.options ?? []).flatMap(({ product, note }) => (product ? [{ ...toItem(product), note: note ?? null }] : [])),
 });
 
 /** Do mais barato para o mais caro; os sem total ficam no fim. */

@@ -9,7 +9,7 @@ import type { SetupItem } from "@/types/setup";
 import { ProductPhoto } from "./product-photo";
 
 /** Produto do setup, com o melhor preço e o link da loja. */
-export function SetupItemRow({ item }: { item: SetupItem }) {
+export function SetupItemRow({ item, note }: { item: SetupItem; note?: string | null }) {
   const { price } = item;
 
   return (
@@ -25,6 +25,7 @@ export function SetupItemRow({ item }: { item: SetupItem }) {
           </Link>
         </Heading>
         {item.specs.length > 0 && <p className="mt-1 text-xs text-muted">{item.specs.join(" · ")}</p>}
+        {note && <p className="mt-1.5 break-words text-sm">{note}</p>}
       </div>
       <div className="text-right max-sm:col-span-2 max-sm:text-left">
         {price ? (

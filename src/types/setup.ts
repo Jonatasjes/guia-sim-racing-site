@@ -14,6 +14,9 @@ export type SetupItem = ProductCardData & {
   isAffiliate: boolean;
 };
 
+/** Outra opção para uma peça ou algo para comprar depois. */
+export type SetupOptionItem = SetupItem & { note: string | null };
+
 export type SetupCardData = {
   slug: string;
   title: string;
@@ -23,6 +26,8 @@ export type SetupCardData = {
   total: number | null;
   updatedAt: string;
   items: SetupItem[];
+  /** Não entram no total. */
+  options: SetupOptionItem[];
 };
 
 export type SetupDetail = SetupCardData & {
