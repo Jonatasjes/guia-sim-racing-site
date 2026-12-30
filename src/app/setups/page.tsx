@@ -8,7 +8,7 @@ import { SetupCard, StatePanel } from "@/components/molecules";
 import { SetupFilters } from "@/components/organisms";
 import { PageTemplate } from "@/components/templates";
 import { routes } from "@/lib/routes";
-import { filterSetups, parseSetupFilters, setupsHref, setupsTitle } from "@/lib/setups/filters";
+import { filterSetups, isIndexable, parseSetupFilters, setupsHref, setupsTitle } from "@/lib/setups/filters";
 import { getSetups } from "@/lib/setups/queries";
 
 type Props = PageProps<"/setups">;
@@ -21,10 +21,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   return {
     title: setupsTitle(filters),
     description: DESCRIPTION,
-    // Um filtro só ("até R$ 3 mil", "para PS5") é uma busca comum no Google; os dois juntos repetiriam as mesmas páginas.
-    ...(filters.budget && filters.platform
-      ? { robots: { index: false, follow: true } }
-      : { alternates: { canonical: setupsHref(filters) } }),
+    ...(isIndexable(filters) ? { alternates: { canonical: setupsHref(filters) } } : { robots: { index: false, follow: true } }),
   };
 }
 
@@ -80,7 +77,7 @@ function SetupResults({ setups, filters }: { setups: NonNullable<Awaited<ReturnT
         <StatePanel
           icon={<Layers aria-hidden strokeWidth={1.75} />}
           title="Nenhum setup com esses filtros"
-          description="Tente um orçamento maior ou outra plataforma."
+          description="Tente outra faixa de preço ou outra plataforma."
           actions={<ButtonLink href={routes.setups}>Ver todos os setups</ButtonLink>}
         />
       ) : (

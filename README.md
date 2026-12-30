@@ -64,12 +64,12 @@ O Google indexa a lista inteira e cada categoria; buscas e combinações de filt
 
 ## Setups prontos
 
-`/setups` mostra os conjuntos publicados no admin, e `/setups/<slug>` mostra um: o que comprar, onde e o total. Filtros na URL: `/setups?orcamento=3000&plataforma=ps5`. Só aparece o filtro que tem algum setup.
+`/setups` mostra os conjuntos publicados no admin, e `/setups/<slug>` mostra um: o que comprar, onde e o total. Filtros na URL: `/setups?orcamento=3000&plataforma=ps5` ou, com a faixa digitada, `/setups?precomin=5000&precomax=10000`. Só aparece o filtro pronto que tem algum setup.
 
 - **Total:** soma do melhor preço à vista de cada produto, calculada pela API. Se um produto está sem preço atual, o setup continua no ar, mas sem total e fora dos orçamentos.
 - **Opcionais:** outra opção de peça ou algo para depois, em seção própria e fora do total.
-- **Faixas de orçamento:** a lista `BUDGETS` em `lib/setups/filters.ts`. "Até R$ 6 mil" inclui os mais baratos, com o mais caro primeiro.
-- **Google:** cada orçamento e cada plataforma têm página própria indexada; os dois juntos, não.
+- **Orçamentos prontos:** a lista `BUDGETS` em `lib/setups/filters.ts`. "Até R$ 6 mil" inclui os mais baratos, com o mais caro primeiro.
+- **Google:** cada orçamento e cada plataforma têm página própria indexada; os dois juntos e as faixas digitadas, não.
 
 ## Comparações
 

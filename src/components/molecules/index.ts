@@ -1,5 +1,6 @@
 export { ActiveFilterList } from "./active-filter-list";
 export { Breadcrumb } from "./breadcrumb";
+export { BudgetForm } from "./budget-form";
 export { CategoryLink } from "./category-link";
 export { CollapsibleReview } from "./collapsible-review";
 export { ComparedProductCard } from "./compared-product-card";

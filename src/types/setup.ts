@@ -1,6 +1,6 @@
 import type { components } from "@/lib/api/schema";
 
-import type { Platform, ProductCardData } from "./product";
+import type { Platform, PriceRange, ProductCardData } from "./product";
 
 type Schemas = components["schemas"];
 
@@ -37,7 +37,7 @@ export type SetupDetail = SetupCardData & {
 
 /** Filtros da página de setups, como estão na URL. */
 export type SetupFilters = {
-  /** Valor máximo do total, em reais. Null é qualquer valor. */
-  budget: number | null;
+  /** Faixa do total. Com ela, só entram setups com o total completo. */
+  budget: PriceRange;
   platform: Platform | null;
 };
