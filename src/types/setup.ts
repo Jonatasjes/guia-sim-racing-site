@@ -1,0 +1,38 @@
+import type { components } from "@/lib/api/schema";
+
+import type { Platform, ProductCardData } from "./product";
+
+type Schemas = components["schemas"];
+
+export type ApiSetupSummary = Schemas["ResponseSetupSummaryJson"];
+export type ApiSetup = Schemas["ResponseSetupJson"];
+
+/** Produto do setup, com o link da loja do melhor preço. */
+export type SetupItem = ProductCardData & {
+  /** Link de afiliado, quando existe. Null sem preço atual. */
+  storeUrl: string | null;
+  isAffiliate: boolean;
+};
+
+export type SetupCardData = {
+  slug: string;
+  title: string;
+  summary: string | null;
+  platforms: Platform[];
+  /** Soma do melhor preço à vista de cada produto. Null se algum está sem preço atual. */
+  total: number | null;
+  updatedAt: string;
+  items: SetupItem[];
+};
+
+export type SetupDetail = SetupCardData & {
+  /** Por que estes produtos, já limpo. Vazio quando não há. */
+  html: string;
+};
+
+/** Filtros da página de setups, como estão na URL. */
+export type SetupFilters = {
+  /** Valor máximo do total, em reais. Null é qualquer valor. */
+  budget: number | null;
+  platform: Platform | null;
+};

@@ -6,6 +6,7 @@ import { routes } from "@/lib/routes";
 
 const LINKS = [
   { href: routes.products, label: "Produtos" },
+  { href: routes.setups, label: "Setups" },
   { href: routes.comparisons, label: "Comparações" },
   { href: routes.reviews, label: "Reviews" },
   { href: routes.about, label: "Sobre" },

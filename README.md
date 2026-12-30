@@ -62,6 +62,14 @@ O Google indexa a lista inteira e cada categoria; buscas e combinações de filt
 - **Funciona com:** só produtos, nunca peças soltas. Um kit aparece quando é a base dele que recebe o produto, e não aparece na página de outro kit com base.
 - **Textos do catálogo que aparecem:** `Notes` do produto e das peças, e `LevelNotes`. `Notes` e `Source` das compatibilidades não aparecem.
 
+## Setups prontos
+
+`/setups` mostra os conjuntos publicados no admin, e `/setups/<slug>` mostra um: o que comprar, onde e o total. Filtros na URL: `/setups?orcamento=3000&plataforma=ps5`. Só aparece o filtro que tem algum setup.
+
+- **Total:** soma do melhor preço à vista de cada produto, calculada pela API. Se um produto está sem preço atual, o setup continua no ar, mas sem total e fora dos orçamentos.
+- **Faixas de orçamento:** a lista `BUDGETS` em `lib/setups/filters.ts`. "Até R$ 6 mil" inclui os mais baratos, com o mais caro primeiro.
+- **Google:** cada orçamento e cada plataforma têm página própria indexada; os dois juntos, não.
+
 ## Comparações
 
 `/comparacoes` lista as publicadas, e `/comparacoes/<slug>` mostra uma: os produtos com preço, o texto e a ficha lado a lado. A ficha só tem linhas com algum valor. Entre kits, ela é dividida por peça (base, volante, pedais).
@@ -73,7 +81,7 @@ O Google indexa a lista inteira e cada categoria; buscas e combinações de filt
 ## Google
 
 - **`SITE_URL`:** configure com o endereço público, sem barra no fim, **antes do build**. Sem ela, o sitemap e os links para o Google saem com `localhost`.
-- **`/sitemap.xml`** (`app/sitemap.ts`): páginas fixas, categorias, produtos, reviews e comparações. O que for publicado entra sozinho. Se a API não responder, dá erro em vez de sair incompleto.
+- **`/sitemap.xml`** (`app/sitemap.ts`): páginas fixas, categorias, produtos, setups, reviews e comparações. O que for publicado entra sozinho. Se a API não responder, dá erro em vez de sair incompleto.
 - **`/robots.txt`** (`app/robots.ts`): libera tudo. Buscas e filtros ficam fora do Google pelo `noindex` da própria página.
 - **Dados estruturados** (`lib/structured-data.ts`): faixa de preço no produto, review, comparação (como artigo), caminho da página e nome do site. Só entra o que o visitante também vê, e produto sem preço atual não leva marcação de preço.
 

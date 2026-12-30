@@ -8,7 +8,7 @@ import { IconButton } from "@/components/atoms";
 
 export type NavItem = { href: string; label: string };
 
-/** Menu do celular. Fecha ao escolher um item, com Esc ou tocando fora. */
+/** Menu do celular e do tablet. Fecha ao escolher um item, com Esc ou tocando fora. */
 export function MobileMenu({ items }: { items: NavItem[] }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -29,7 +29,7 @@ export function MobileMenu({ items }: { items: NavItem[] }) {
   }, [open]);
 
   return (
-    <div ref={ref} className="md:hidden">
+    <div ref={ref} className="lg:hidden">
       <IconButton label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="menu-celular" onClick={() => setOpen(!open)}>
         {open ? <X aria-hidden strokeWidth={1.75} /> : <Menu aria-hidden strokeWidth={1.75} />}
       </IconButton>

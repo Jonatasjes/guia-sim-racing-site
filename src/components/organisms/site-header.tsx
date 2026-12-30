@@ -6,6 +6,7 @@ import { routes } from "@/lib/routes";
 
 const NAV: NavItem[] = [
   { href: routes.products, label: "Produtos" },
+  { href: routes.setups, label: "Setups" },
   { href: routes.comparisons, label: "Comparações" },
   { href: routes.reviews, label: "Reviews" },
   { href: routes.compatibility, label: "Compatibilidade" },
@@ -16,7 +17,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-20 border-b border-line bg-surface">
       <Container className="flex h-[72px] items-center gap-10 max-sm:h-16 max-sm:gap-2">
         <Logo />
-        <nav aria-label="Menu principal" className="flex gap-6 max-md:hidden">
+        <nav aria-label="Menu principal" className="flex gap-6 max-lg:hidden">
           {NAV.map((item) => (
             <Link key={item.href} href={item.href} className="flex min-h-11 items-center text-sm font-medium hover:text-brand-text">
               {item.label}

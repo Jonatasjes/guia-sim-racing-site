@@ -4,8 +4,9 @@ import { Suspense } from "react";
 
 import { Container, JsonLd, Skeleton } from "@/components/atoms";
 import { StatePanel } from "@/components/molecules";
-import { CategoryNav, CompatibilityChecker, ComparisonSection, HomeHero, LevelSection, OfferSection, ReviewSection } from "@/components/organisms";
+import { CategoryNav, CompatibilityChecker, ComparisonSection, HomeHero, LevelSection, OfferSection, ReviewSection, SetupSection } from "@/components/organisms";
 import { getHome } from "@/lib/home/queries";
+import { getSetups } from "@/lib/setups/queries";
 import { siteData } from "@/lib/structured-data";
 
 export default function HomePage({ searchParams }: PageProps<"/">) {
@@ -26,7 +27,7 @@ export default function HomePage({ searchParams }: PageProps<"/">) {
 async function HomeSections({ searchParams }: Pick<PageProps<"/">, "searchParams">) {
   // Os preços mudam: a página é montada na visita (com os dados em cache por alguns minutos), nunca no build.
   await connection();
-  const home = await getHome();
+  const [home, setups] = await Promise.all([getHome(), getSetups()]);
 
   if (!home) {
     return (
@@ -41,6 +42,7 @@ async function HomeSections({ searchParams }: Pick<PageProps<"/">, "searchParams
   return (
     <>
       <CategoryNav categories={home.categories} />
+      <SetupSection setups={setups ?? []} />
       <CompatibilityChecker searchParams={searchParams} />
       <OfferSection products={home.offers} />
       <ComparisonSection comparisons={home.comparisons} />

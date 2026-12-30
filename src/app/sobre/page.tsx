@@ -30,6 +30,9 @@ export default function AboutPage() {
             <Link href={routes.products}>Produtos</Link>: a ficha técnica de cada equipamento e onde comprar.
           </li>
           <li>
+            <Link href={routes.setups}>Setups prontos</Link>: conjuntos completos por orçamento e plataforma, com o total atualizado.
+          </li>
+          <li>
             <Link href={routes.compatibility}>Compatibilidade</Link>: o que funciona com o equipamento que você já tem.
           </li>
           <li>
