@@ -6,7 +6,7 @@ import { CONTACT_EMAIL } from "@/lib/contact";
 import { routes } from "@/lib/routes";
 
 /** Troque sempre que o texto mudar. */
-const UPDATED_AT = "29 de dezembro de 2026";
+const UPDATED_AT = "2 de janeiro de 2027";
 
 export const metadata: Metadata = {
   title: "Política de Privacidade",
@@ -45,7 +45,7 @@ export default function PrivacyPage() {
 
       <TextSection title="Vídeos do YouTube">
         <p>
-          Alguns reviews e comparações têm vídeos do YouTube, no modo de privacidade aprimorada. Quando o vídeo carrega na página, o YouTube
+          Alguns reviews, comparações e setups têm vídeos do YouTube, no modo de privacidade aprimorada. Quando o vídeo carrega na página, o YouTube
           recebe dados técnicos, como o seu endereço IP. Se você der play, ele pode guardar mais informações, inclusive em cookies, conforme a{" "}
           <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noopener">
             Política de Privacidade do Google

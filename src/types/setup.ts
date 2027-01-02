@@ -33,6 +33,8 @@ export type SetupCardData = {
 export type SetupDetail = SetupCardData & {
   /** Por que estes produtos, já limpo. Vazio quando não há. */
   html: string;
+  /** Id do vídeo no YouTube. Null quando não há vídeo. */
+  videoId: string | null;
 };
 
 /** Filtros da página de setups, como estão na URL. */

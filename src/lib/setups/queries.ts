@@ -6,7 +6,7 @@ import { api } from "@/lib/api/client";
 import { orNull } from "@/lib/api/or-null";
 import { toProductCard } from "@/lib/products/card";
 import { toReviewHtml } from "@/lib/rich-text";
-import { isHttpUrl } from "@/lib/url";
+import { isHttpUrl, youtubeVideoId } from "@/lib/url";
 import type { ApiSetupSummary, SetupCardData, SetupDetail, SetupItem } from "@/types/setup";
 
 const toItem = (product: NonNullable<ApiSetupSummary["products"]>[number]): SetupItem => ({
@@ -47,7 +47,7 @@ async function loadSetup(slug: string): Promise<SetupDetail | "not-found"> {
   if (response.status === 404) return "not-found";
   if (!data) throw new Error(`A API respondeu ${response.status}`);
 
-  return { ...toSetupCard(data), html: toReviewHtml(data.content) };
+  return { ...toSetupCard(data), html: toReviewHtml(data.content), videoId: youtubeVideoId(data.youtubeUrl) };
 }
 
 /** Setups publicados, do mais barato para o mais caro. Null se a API não responder. */

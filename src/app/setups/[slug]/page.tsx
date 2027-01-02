@@ -5,7 +5,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 
 import { Container, JsonLd, Skeleton, Tag } from "@/components/atoms";
-import { Breadcrumb, Section, StatePanel } from "@/components/molecules";
+import { Breadcrumb, Section, StatePanel, YouTubeEmbed } from "@/components/molecules";
 import { SetupItems } from "@/components/organisms";
 import { PageTemplate } from "@/components/templates";
 import { formatList } from "@/lib/format";
@@ -83,10 +83,18 @@ async function Setup({ params }: Pick<Props, "params">) {
       }
     >
       <SetupItems setup={setup} />
-      {setup.html && (
-        <Section id="por-que" title="Por que este setup">
-          {/* HTML já limpo no servidor (toReviewHtml): só as marcações do editor. */}
-          <div className="rich-text max-w-3xl" dangerouslySetInnerHTML={{ __html: setup.html }} />
+      {(setup.html || setup.videoId) && (
+        <Section id="por-que" title={setup.html ? "Por que este setup" : "Vídeo do setup"}>
+          <div className={setup.html && setup.videoId ? "grid gap-x-10 gap-y-5 lg:grid-cols-2" : "max-w-3xl"}>
+            {/* HTML já limpo no servidor (toReviewHtml): só as marcações do editor. */}
+            {setup.html && <div className="rich-text min-w-0" dangerouslySetInnerHTML={{ __html: setup.html }} />}
+            {setup.videoId && (
+              // O vídeo acompanha a leitura do texto. No celular, ele vem antes.
+              <div className="min-w-0 max-lg:order-first lg:sticky lg:top-22 lg:self-start">
+                <YouTubeEmbed videoId={setup.videoId} title={`Setup: ${setup.title}`} />
+              </div>
+            )}
+          </div>
         </Section>
       )}
     </PageTemplate>

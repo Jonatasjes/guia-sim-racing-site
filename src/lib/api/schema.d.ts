@@ -3112,6 +3112,7 @@ export interface components {
             slug?: string | null;
             summary?: string | null;
             content?: string | null;
+            youtubeUrl?: string | null;
             status?: components["schemas"]["SetupStatus"];
             platforms?: components["schemas"]["Platform"][] | null;
             productIds?: string[] | null;
@@ -3739,6 +3740,7 @@ export interface components {
             options?: components["schemas"]["ResponseSetupOptionJson"][] | null;
             issues?: components["schemas"]["ResponseSetupIssueJson"][] | null;
             content?: string | null;
+            youtubeUrl?: string | null;
         };
         ResponseSetupOptionJson: {
             product?: components["schemas"]["ResponseProductCardJson"];
