@@ -43,6 +43,7 @@ export function ProductCard({ product, className = "", eager }: ProductCardProps
                 {price.installments && ` · ou ${formatInstallments(price.installments)}`}
               </p>
               {price.isInternational && <InternationalLabel className="mt-1" />}
+              {price.note && <p className="mt-1 line-clamp-2 break-words text-xs">{price.note}</p>}
               <p className="mt-3 border-t border-line pt-2.5 text-xs text-muted">
                 {price.sellerName} · preço visto {formatDaysAgo(price.seenAt)}
               </p>

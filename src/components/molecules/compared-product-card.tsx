@@ -37,6 +37,7 @@ export function ComparedProductCard({ product, offers }: ComparedProductCardProp
                 à vista · {best.sellerName} · visto {formatDaysAgo(best.seenAt)}
               </p>
               {best.isInternational && <InternationalLabel className="mt-1" />}
+              {best.note && <p className="mt-1 line-clamp-2 break-words text-xs">{best.note}</p>}
               {/* Acima da área clicável do card. */}
               <StoreLink href={best.url} className="relative z-10 mt-3 w-full max-sm:px-3">
                 Ir para a loja

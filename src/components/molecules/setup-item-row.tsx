@@ -33,6 +33,7 @@ export function SetupItemRow({ item, note }: { item: SetupItem; note?: string | 
             <p className="text-xl font-bold tracking-[-0.03em]">{formatPrice(price.cash)}</p>
             <p className="text-xs text-muted">à vista{price.installments && ` · ou ${formatInstallments(price.installments)}`}</p>
             {price.isInternational && <InternationalLabel className="my-0.5 justify-end max-sm:justify-start" />}
+            {price.note && <p className="my-0.5 max-w-56 break-words text-xs max-sm:max-w-none sm:ml-auto">{price.note}</p>}
             <p className="text-xs text-muted">
               {price.sellerName} · visto {formatDaysAgo(price.seenAt)}
             </p>

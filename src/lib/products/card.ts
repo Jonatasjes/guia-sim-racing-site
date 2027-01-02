@@ -28,6 +28,7 @@ const toPrice = (price: ApiProductCard["bestPrice"]): Price | null =>
         installments: toInstallments(price),
         sellerName: price.sellerName ?? "",
         isInternational: price.isInternational ?? false,
+        note: price.note ?? null,
         seenAt: price.collectedAt ?? "",
       }
     : null;

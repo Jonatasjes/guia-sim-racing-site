@@ -37,6 +37,7 @@ export function OfferRow({ offer, isBest }: { offer: Offer; isBest: boolean }) {
           {offer.installments && ` · ou ${formatInstallments(offer.installments)}`}
         </p>
         {offer.isInternational && <InternationalLabel className="mt-1" />}
+        {offer.note && <p className="mt-1 break-words text-xs">{offer.note}</p>}
       </div>
       <StoreLink href={offer.url} variant={isBest ? "primary" : "secondary"} className="w-full">
         {isAvailable ? "Ir para a loja" : "Ver na loja"}

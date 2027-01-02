@@ -27,6 +27,7 @@ export function BuyBox({ data, referenceUrl, offersId }: BuyBoxProps) {
             {best.installments && ` · ou ${formatInstallments(best.installments)}`}
           </p>
           {best.isInternational && <InternationalLabel className="mt-1.5" />}
+          {best.note && <p className="mt-1.5 break-words text-sm">{best.note}</p>}
           <StoreLink href={best.url} className="mt-4 min-h-12 w-full text-base">
             Ir para a loja
           </StoreLink>

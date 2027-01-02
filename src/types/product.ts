@@ -20,6 +20,8 @@ export type Price = {
   sellerName: string;
   /** O produto vem de fora do Brasil. */
   isInternational: boolean;
+  /** Observação sobre o preço, como a cor do produto. */
+  note: string | null;
   /** Quando o preço foi visto na loja. */
   seenAt: string;
 };
