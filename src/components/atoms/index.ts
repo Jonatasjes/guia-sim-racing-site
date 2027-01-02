@@ -7,6 +7,7 @@ export { Container } from "./container";
 export { Eyebrow } from "./eyebrow";
 export { Heading } from "./heading";
 export { IconButton } from "./icon-button";
+export { InternationalLabel } from "./international-label";
 export { JsonLd } from "./json-ld";
 export { Logo } from "./logo";
 export { NumberField } from "./number-field";

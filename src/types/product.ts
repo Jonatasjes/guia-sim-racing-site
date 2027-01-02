@@ -18,6 +18,8 @@ export type Price = {
   /** Quantidade e valor de cada parcela. Null se a loja não parcela ou não foi informado. */
   installments: { count: number; value: number } | null;
   sellerName: string;
+  /** O produto vem de fora do Brasil. */
+  isInternational: boolean;
   /** Quando o preço foi visto na loja. */
   seenAt: string;
 };

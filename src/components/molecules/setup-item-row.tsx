@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { Heading, StoreLink } from "@/components/atoms";
+import { Heading, InternationalLabel, StoreLink } from "@/components/atoms";
 import { formatDaysAgo, formatInstallments, formatPrice } from "@/lib/format";
 import { CATEGORY_SINGULAR } from "@/lib/labels";
 import { routes } from "@/lib/routes";
@@ -32,6 +32,7 @@ export function SetupItemRow({ item, note }: { item: SetupItem; note?: string | 
           <>
             <p className="text-xl font-bold tracking-[-0.03em]">{formatPrice(price.cash)}</p>
             <p className="text-xs text-muted">à vista{price.installments && ` · ou ${formatInstallments(price.installments)}`}</p>
+            {price.isInternational && <InternationalLabel className="my-0.5 justify-end max-sm:justify-start" />}
             <p className="text-xs text-muted">
               {price.sellerName} · visto {formatDaysAgo(price.seenAt)}
             </p>

@@ -1,4 +1,4 @@
-import { StoreLink, Tag, type TagTone } from "@/components/atoms";
+import { InternationalLabel, StoreLink, Tag, type TagTone } from "@/components/atoms";
 import { formatDaysAgo, formatInstallments, formatPrice } from "@/lib/format";
 import type { Offer, OfferStatus } from "@/types/product-detail";
 
@@ -36,6 +36,7 @@ export function OfferRow({ offer, isBest }: { offer: Offer; isBest: boolean }) {
           à vista
           {offer.installments && ` · ou ${formatInstallments(offer.installments)}`}
         </p>
+        {offer.isInternational && <InternationalLabel className="mt-1" />}
       </div>
       <StoreLink href={offer.url} variant={isBest ? "primary" : "secondary"} className="w-full">
         {isAvailable ? "Ir para a loja" : "Ver na loja"}

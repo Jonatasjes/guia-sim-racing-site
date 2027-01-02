@@ -23,7 +23,13 @@ export function toInstallments({ installmentPrice: total, installmentCount: coun
 
 const toPrice = (price: ApiProductCard["bestPrice"]): Price | null =>
   price?.cashPrice
-    ? { cash: price.cashPrice, installments: toInstallments(price), sellerName: price.sellerName ?? "", seenAt: price.collectedAt ?? "" }
+    ? {
+        cash: price.cashPrice,
+        installments: toInstallments(price),
+        sellerName: price.sellerName ?? "",
+        isInternational: price.isInternational ?? false,
+        seenAt: price.collectedAt ?? "",
+      }
     : null;
 
 /** Só o necessário para mostrar a foto do produto. */

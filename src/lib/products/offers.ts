@@ -22,6 +22,7 @@ function toOffer(listing: ApiListing): Offer[] {
       url,
       sellerName: sellerName ?? "",
       soldBy: price.soldBy && price.soldBy !== sellerName ? price.soldBy : null,
+      isInternational: price.isInternational ?? false,
       cash: price.cashPrice,
       installments: toInstallments(price),
       shipping: price.shippingPrice ?? null,

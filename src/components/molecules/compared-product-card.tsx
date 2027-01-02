@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { Heading, StoreLink, Tag } from "@/components/atoms";
+import { Heading, InternationalLabel, StoreLink, Tag } from "@/components/atoms";
 import { formatDaysAgo, formatPrice } from "@/lib/format";
 import { routes } from "@/lib/routes";
 import type { ComparedProduct } from "@/types/comparison";
@@ -36,6 +36,7 @@ export function ComparedProductCard({ product, offers }: ComparedProductCardProp
               <p className="text-xs text-muted">
                 à vista · {best.sellerName} · visto {formatDaysAgo(best.seenAt)}
               </p>
+              {best.isInternational && <InternationalLabel className="mt-1" />}
               {/* Acima da área clicável do card. */}
               <StoreLink href={best.url} className="relative z-10 mt-3 w-full max-sm:px-3">
                 Ir para a loja

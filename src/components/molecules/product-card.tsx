@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
-import { Heading, Tag } from "@/components/atoms";
+import { Heading, InternationalLabel, Tag } from "@/components/atoms";
 import { formatDaysAgo, formatInstallments, formatPrice } from "@/lib/format";
 import { routes } from "@/lib/routes";
 import type { ProductCardData } from "@/types/product";
@@ -42,6 +42,7 @@ export function ProductCard({ product, className = "", eager }: ProductCardProps
                 à vista
                 {price.installments && ` · ou ${formatInstallments(price.installments)}`}
               </p>
+              {price.isInternational && <InternationalLabel className="mt-1" />}
               <p className="mt-3 border-t border-line pt-2.5 text-xs text-muted">
                 {price.sellerName} · preço visto {formatDaysAgo(price.seenAt)}
               </p>
